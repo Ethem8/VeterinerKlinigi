@@ -426,3 +426,12 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+## --- VeterinerKlinigi'ye özel ---
+# Yerel SQLite veritabanı dosyaları (her makinede otomatik oluşturulur)
+*.db
+*.db-shm
+*.db-wal
+# API anahtarı ve yerel ayarlar repoya YÜKLENMEZ (föy 2.4)
+appsettings.Local.json
+*.secrets.json

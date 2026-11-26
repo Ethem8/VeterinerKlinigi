@@ -1,4 +1,4 @@
-namespace VeterinerKlinigi
+namespace VeterinerKlinigi.UI
 {
     internal static class Program
     {

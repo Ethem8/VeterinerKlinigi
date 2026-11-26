@@ -1,4 +1,4 @@
-﻿namespace VeterinerKlinigi
+namespace VeterinerKlinigi.UI
 {
     partial class Form1
     {

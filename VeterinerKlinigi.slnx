@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="VeterinerKlinigi.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/VeterinerKlinigi.Entities/VeterinerKlinigi.Entities.csproj" />
+    <Project Path="src/VeterinerKlinigi.UI/VeterinerKlinigi.UI.csproj" />
+  </Folder>
 </Solution>
