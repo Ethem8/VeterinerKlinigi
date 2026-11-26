@@ -14,7 +14,7 @@ Bir veteriner kliniğinin günlük işlerini yöneten Windows Forms masaüstü u
 | Arayüz | DevExpress WinForms (GridControl, SchedulerControl, LayoutControl, XtraReports) |
 | Veritabanı | SQLite (dosya tabanlı, kurulum gerektirmez) |
 | Veri erişimi | Entity Framework Core (Code First, migrations) |
-| Yapay zeka | Anthropic Claude API (`HttpClient` ile), `IYapayZekaAsistani` arayüzü üzerinden |
+| Yapay zeka | Google Gemini API (`HttpClient` ile), `IYapayZekaAsistani` arayüzü üzerinden |
 | Sürüm kontrolü | Git + GitHub |
 
 ## Katmanlı mimari
@@ -63,7 +63,7 @@ Bağımlılık yönü: `UI → Business → DataAccess → Entities`. Arayüz ka
 2. [DevExpress WinForms](https://www.devexpress.com/products/try/) (30 günlük deneme) kurulu olmalı.
 3. `VeterinerKlinigi.slnx` dosyasını Visual Studio 2026 ile açın, `VeterinerKlinigi.UI` projesini başlangıç projesi yapıp **F5**'e basın.
 4. SQLite veritabanı ilk açılışta otomatik oluşturulur ve örnek verilerle doldurulur.
-5. *(Yapay zeka özelliği için)* `src/VeterinerKlinigi.UI/appsettings.Local.json` dosyası oluşturup Claude API anahtarınızı yazın. Bu dosya `.gitignore` ile repodan hariç tutulur.
+5. *(Yapay zeka özelliği için)* `src/VeterinerKlinigi.UI/appsettings.Local.json` dosyası oluşturup [Google AI Studio](https://aistudio.google.com/apikey)'dan aldığınız ücretsiz Gemini API anahtarınızı yazın. Bu dosya `.gitignore` ile repodan hariç tutulur.
 
 ## Ekran görüntüleri
 

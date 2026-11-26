@@ -38,7 +38,7 @@ Föyde "projenin tek seferde yüklenmesi değil, süreç içinde gelişmesi bekl
 ## 4. Hafta · 17 – 23 Aralık: Yapay zeka, stok ve raporlar
 
 - [ ] 17 Ara · İlaç/stok ekranı, kritik stok ve son kullanma tarihi uyarıları
-- [ ] 18 Ara · `IYapayZekaAsistani` arayüzü ve `ClaudeAsistani` (Anthropic Messages API, `HttpClient`)
+- [ ] 18 Ara · `IYapayZekaAsistani` arayüzü ve `GeminiAsistani` (Gemini `generateContent` REST API, `HttpClient`)
 - [ ] 19 Ara · API anahtarının güvenli okunması (`appsettings.Local.json`), hata ve zaman aşımı yönetimi
 - [ ] 20 Ara · Muayene asistanı: notları özetleme, hekime ön değerlendirme ve takip önerisi
 - [ ] 21 Ara · Raporlar: günlük randevu listesi, muayene/reçete çıktısı (XtraReports, PDF)
