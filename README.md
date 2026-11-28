@@ -23,7 +23,7 @@ Bir veteriner kliniğinin günlük işlerini yöneten Windows Forms masaüstü u
 VeterinerKlinigi.slnx
 └── src/
     ├── VeterinerKlinigi.Entities     Varlık sınıfları (tablolar), arayüzler, enum'lar
-    ├── VeterinerKlinigi.DataAccess   EF Core DbContext, yapılandırmalar, generic repository   (planlandı)
+    ├── VeterinerKlinigi.DataAccess   EF Core DbContext, yapılandırmalar, generic repository
     ├── VeterinerKlinigi.Business     İş kuralları, doğrulama, servisler, yapay zeka servisi   (planlandı)
     └── VeterinerKlinigi.UI           DevExpress Windows Forms arayüzü
 ```

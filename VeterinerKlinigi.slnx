@@ -1,6 +1,8 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/VeterinerKlinigi.Entities/VeterinerKlinigi.Entities.csproj" />
+    <!-- UI ilk sırada: projeyi ilk kez açan biri için başlangıç projesi olur -->
     <Project Path="src/VeterinerKlinigi.UI/VeterinerKlinigi.UI.csproj" />
+    <Project Path="src/VeterinerKlinigi.Entities/VeterinerKlinigi.Entities.csproj" />
+    <Project Path="src/VeterinerKlinigi.DataAccess/VeterinerKlinigi.DataAccess.csproj" />
   </Folder>
 </Solution>
