@@ -56,6 +56,14 @@ namespace VeterinerKlinigi.DataAccess.Context
             }
         }
 
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Configurations klasöründeki tüm IEntityTypeConfiguration sınıflarını otomatik uygular.
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(KlinikDbContext).Assembly);
+        }
+
         /// <summary>
         /// Kaydetmeden önce oluşturulma/güncellenme tarihlerini otomatik doldurur.
         /// Böylece her serviste bu kodu tekrar yazmak gerekmez.
