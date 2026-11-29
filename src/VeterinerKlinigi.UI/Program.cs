@@ -1,3 +1,5 @@
+using VeterinerKlinigi.DataAccess.Context;
+
 namespace VeterinerKlinigi.UI
 {
     internal static class Program
@@ -11,7 +13,38 @@ namespace VeterinerKlinigi.UI
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+
+            if (!VeritabaniniHazirla())
+            {
+                return;
+            }
+
             Application.Run(new Form1());
+        }
+
+        /// <summary>
+        /// Veritabanını oluşturur/günceller ve gerekirse örnek verileri ekler.
+        /// Hata olursa kullanıcıya anlaşılır bir mesaj gösterir.
+        /// </summary>
+        private static bool VeritabaniniHazirla()
+        {
+            try
+            {
+                using (var context = new KlinikDbContext())
+                {
+                    VeritabaniBaslatici.Baslat(context);
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Veritabanı hazırlanamadı. Uygulama kapatılacak.\n\n" +
+                    "Konum: " + KlinikDbContext.VeritabaniYolu + "\n\n" +
+                    "Ayrıntı: " + (ex.InnerException?.Message ?? ex.Message),
+                    "Veteriner Kliniği", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
         }
     }
 }

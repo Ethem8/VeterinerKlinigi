@@ -1,0 +1,136 @@
+using Microsoft.EntityFrameworkCore;
+using VeterinerKlinigi.Entities.Concrete;
+using VeterinerKlinigi.Entities.Enums;
+
+namespace VeterinerKlinigi.DataAccess.Context
+{
+    /// <summary>
+    /// Uygulama açılırken veritabanını hazırlar: bekleyen migration'ları uygular,
+    /// veritabanı boşsa örnek verilerle doldurur.
+    /// </summary>
+    public static class VeritabaniBaslatici
+    {
+        public static void Baslat(KlinikDbContext context)
+        {
+            // Veritabanı dosyası yoksa oluşturur, varsa eksik migration'ları uygular.
+            context.Database.Migrate();
+
+            if (!context.Turler.IgnoreQueryFilters().Any())
+            {
+                OrnekVerileriEkle(context);
+            }
+        }
+
+        private static void OrnekVerileriEkle(KlinikDbContext context)
+        {
+            // Hepsi tek bir işlemde (transaction) eklenir; hata olursa hiçbiri eklenmez.
+            using (var islem = context.Database.BeginTransaction())
+            {
+                // ---------- Türler ve ırklar ----------
+                var kedi = YeniTur("Kedi", "Tekir", "Van Kedisi", "British Shorthair", "Scottish Fold", "İran (Persian)", "Melez");
+                var kopek = YeniTur("Köpek", "Golden Retriever", "Labrador", "Kangal", "Alman Kurdu", "Pomeranian", "Melez");
+                var kus = YeniTur("Kuş", "Muhabbet Kuşu", "Kanarya", "Sultan Papağanı");
+                var tavsan = YeniTur("Tavşan", "Hollanda Lop", "Ankara Tavşanı");
+                var hamster = YeniTur("Hamster", "Suriye Hamsterı", "Rus Cüce Hamsterı");
+                context.Turler.AddRange(kedi, kopek, kus, tavsan, hamster);
+
+                // ---------- Aşı türleri ----------
+                context.Asilar.AddRange(
+                    new Asi { Ad = "Kuduz", TekrarGun = 365 },
+                    new Asi { Ad = "Kedi Karma (FVRCP)", Tur = kedi, TekrarGun = 365 },
+                    new Asi { Ad = "Kedi Lösemisi (FeLV)", Tur = kedi, TekrarGun = 365 },
+                    new Asi { Ad = "Köpek Karma (DHPPi+L)", Tur = kopek, TekrarGun = 365 },
+                    new Asi { Ad = "Bronşin (Kennel Cough)", Tur = kopek, TekrarGun = 365 },
+                    new Asi { Ad = "İç Parazit", TekrarGun = 90 },
+                    new Asi { Ad = "Dış Parazit", TekrarGun = 60 });
+
+                // ---------- İlaç / sarf malzemesi stoğu ----------
+                context.Ilaclar.AddRange(
+                    YeniIlac("Amoksisilin 250 mg", "Amoksisilin", IlacBirimi.Tablet, 120, 30, 4.50m, 365),
+                    YeniIlac("Meloksikam 5 mg/ml Enjeksiyon", "Meloksikam", IlacBirimi.Ml, 40, 10, 18.00m, 540),
+                    YeniIlac("Metronidazol 250 mg", "Metronidazol", IlacBirimi.Tablet, 60, 20, 3.25m, 400),
+                    YeniIlac("Serum Fizyolojik 500 ml", "Sodyum klorür", IlacBirimi.Adet, 25, 10, 42.00m, 720),
+                    YeniIlac("B Kompleks Vitamin", "B vitaminleri", IlacBirimi.Ml, 15, 20, 9.75m, 300),
+                    YeniIlac("Dış Parazit Damlası (Kedi)", "Fipronil", IlacBirimi.Doz, 18, 5, 185.00m, 600),
+                    YeniIlac("İç Parazit Tableti (Köpek)", "Prazikuantel + Pirantel", IlacBirimi.Tablet, 8, 10, 95.00m, 600));
+
+                // ---------- Veterinerler ----------
+                var vetAyse = new Veteriner
+                {
+                    Ad = "Ayşe", Soyad = "Kaya", Telefon = "05321112233",
+                    Eposta = "ayse.kaya@klinik.local", UzmanlikAlani = "Küçük hayvanlar", DiplomaNo = "VH-2015-0412"
+                };
+                var vetMehmet = new Veteriner
+                {
+                    Ad = "Mehmet", Soyad = "Demir", Telefon = "05334445566",
+                    Eposta = "mehmet.demir@klinik.local", UzmanlikAlani = "Cerrahi", DiplomaNo = "VH-2011-0178"
+                };
+                context.Veterinerler.AddRange(vetAyse, vetMehmet);
+
+                // ---------- Örnek sahipler ve hayvanlar ----------
+                var ali = new Sahip { Ad = "Ali", Soyad = "Yılmaz", Telefon = "05051234567", Adres = "Elazığ Merkez" };
+                ali.Hayvanlar.Add(YeniHayvan("Pamuk", kedi, "Van Kedisi", Cinsiyet.Disi, -3, 4.2m, kisir: true));
+                ali.Hayvanlar.Add(YeniHayvan("Karabaş", kopek, "Kangal", Cinsiyet.Erkek, -5, 48.0m));
+
+                var zeynep = new Sahip { Ad = "Zeynep", Soyad = "Arslan", Telefon = "05427654321", Eposta = "zeynep@example.com" };
+                zeynep.Hayvanlar.Add(YeniHayvan("Duman", kedi, "British Shorthair", Cinsiyet.Erkek, -1, 5.1m));
+
+                var can = new Sahip { Ad = "Can", Soyad = "Öztürk", Telefon = "05559876543" };
+                can.Hayvanlar.Add(YeniHayvan("Maviş", kus, "Muhabbet Kuşu", Cinsiyet.Belirsiz, -2, 0.04m));
+                can.Hayvanlar.Add(YeniHayvan("Lokum", tavsan, "Hollanda Lop", Cinsiyet.Disi, -1, 1.8m));
+
+                context.Sahipler.AddRange(ali, zeynep, can);
+
+                // ---------- Yarın için örnek randevular ----------
+                DateTime yarin = DateTime.Today.AddDays(1);
+                context.Randevular.AddRange(
+                    new Randevu { Hayvan = ali.Hayvanlar[0], Veteriner = vetAyse, BaslangicZamani = yarin.AddHours(10), Neden = "Yıllık kontrol ve karma aşı" },
+                    new Randevu { Hayvan = zeynep.Hayvanlar[0], Veteriner = vetAyse, BaslangicZamani = yarin.AddHours(11), Neden = "İştahsızlık" },
+                    new Randevu { Hayvan = ali.Hayvanlar[1], Veteriner = vetMehmet, BaslangicZamani = yarin.AddHours(14), SureDakika = 45, Neden = "Patide yara" });
+
+                context.SaveChanges();
+                islem.Commit();
+            }
+        }
+
+        // ---------- Yardımcılar ----------
+
+        private static Tur YeniTur(string ad, params string[] irklar)
+        {
+            var tur = new Tur { Ad = ad };
+            foreach (string irk in irklar)
+            {
+                tur.Irklar.Add(new Irk { Ad = irk });
+            }
+            return tur;
+        }
+
+        private static Ilac YeniIlac(string ad, string etkenMadde, IlacBirimi birim, int stok, int kritik, decimal fiyat, int sktGun)
+        {
+            return new Ilac
+            {
+                Ad = ad,
+                EtkenMadde = etkenMadde,
+                Birim = birim,
+                StokMiktari = stok,
+                KritikSeviye = kritik,
+                BirimFiyat = fiyat,
+                SonKullanmaTarihi = DateTime.Today.AddDays(sktGun)
+            };
+        }
+
+        private static Hayvan YeniHayvan(string ad, Tur tur, string irkAdi, Cinsiyet cinsiyet, int yasYil, decimal kilo, bool kisir = false)
+        {
+            return new Hayvan
+            {
+                Ad = ad,
+                Tur = tur,
+                Irk = tur.Irklar.First(i => i.Ad == irkAdi),
+                Cinsiyet = cinsiyet,
+                DogumTarihi = DateTime.Today.AddYears(yasYil),
+                KiloKg = kilo,
+                KisirlastirildiMi = kisir
+            };
+        }
+    }
+}
