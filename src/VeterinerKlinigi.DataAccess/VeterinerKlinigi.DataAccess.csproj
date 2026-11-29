@@ -14,11 +14,6 @@
     <!-- EF Core'un getirdiği SQLite 2.1.11 yerel kütüphanesinde CVE-2025-6965 açığı var
          (SQLite < 3.50.2). Yerel kütüphane güncel SQLite sürümüyle değiştirildi. -->
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
-    <!-- Add-Migration için IDesignTimeDbContextFactory arayüzü -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
