@@ -51,9 +51,9 @@ Bağımlılık yönü: `UI → Business → DataAccess → Entities`. Arayüz ka
 | Soyut sınıf | `BaseEntity` (ortak alanlar), `Kisi` (ortak kişi bilgileri) |
 | Kalıtım | `Sahip : Kisi`, `Veteriner : Kisi`, tüm varlıklar `: BaseEntity` |
 | Çok biçimlilik | `Kisi.KisaTanim()` her alt sınıfta farklı (`override`) |
-| Arayüz | `IEntity`; ileride `IRepository<T>`, `IYapayZekaAsistani` |
+| Arayüz | `IEntity`, `IRepository<T>` ve ondan türeyen `ISahipRepository`, `IRandevuRepository`...; ileride `IYapayZekaAsistani` |
 | Kapsülleme | Doğrulamalı property'ler (telefon, e-posta, kilo, stok, ücret) |
-| Generic yapılar | `IRepository<T> where T : BaseEntity` (planlandı) |
+| Generic yapılar | `IRepository<T> where T : BaseEntity`, `EfRepository<T>`, `BaseEntityConfiguration<T>` |
 | Koleksiyonlar | `List<Hayvan>`, `List<ReceteKalemi>`... ilişkiler |
 | İstisna yönetimi | Doğrulamada `ArgumentException`, stokta `InvalidOperationException`; arayüzde anlamlı mesajlar |
 

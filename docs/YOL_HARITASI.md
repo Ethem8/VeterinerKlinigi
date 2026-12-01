@@ -12,7 +12,7 @@ Föyde "projenin tek seferde yüklenmesi değil, süreç içinde gelişmesi bekl
 - [x] 28 Kas · DataAccess katmanı: EF Core + SQLite `KlinikDbContext` *(27 Kas'tan kaydı)*
 - [x] 28 Kas · Fluent API tablo yapılandırmaları (ilişkiler, uzunluklar, indeksler, soft delete filtresi)
 - [x] 29 Kas · İlk migration ve örnek veri (tür/ırk, aşılar, ilaçlar, örnek sahip ve hayvanlar). Uygulama çalıştırıldı; veritabanı oluştu, örnek veriler girdi
-- [ ] 1 Ara · Generic `IRepository<T>` / `EfRepository<T>`
+- [x] 1 Ara · Generic `IRepository<T>` / `EfRepository<T>` ve tabloya özel repository'ler (sahip, hayvan, randevu, ilaç, aşı kaydı)
 - [ ] 2 Ara · **DevExpress kurulumu**, UI'ın DataAccess ile ilk bağlantısı (veritabanı oluşturma testi)
 
 ## 2. Hafta · 3 – 9 Aralık: İş katmanı ve ilk ekranlar

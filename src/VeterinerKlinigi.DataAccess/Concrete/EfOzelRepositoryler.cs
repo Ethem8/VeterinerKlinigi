@@ -1,0 +1,132 @@
+using Microsoft.EntityFrameworkCore;
+using VeterinerKlinigi.DataAccess.Abstract;
+using VeterinerKlinigi.DataAccess.Context;
+using VeterinerKlinigi.Entities.Concrete;
+using VeterinerKlinigi.Entities.Enums;
+
+namespace VeterinerKlinigi.DataAccess.Concrete
+{
+    public class EfSahipRepository : EfRepository<Sahip>, ISahipRepository
+    {
+        public EfSahipRepository(KlinikDbContext context) : base(context)
+        {
+        }
+
+        public List<Sahip> HayvanlariylaListele()
+        {
+            return Tablo.Include(s => s.Hayvanlar)
+                        .OrderBy(s => s.Soyad).ThenBy(s => s.Ad)
+                        .ToList();
+        }
+
+        public bool TelefonKullaniliyorMu(string telefon, int? haricSahipId = null)
+        {
+            return Tablo.Any(s => s.Telefon == telefon && (haricSahipId == null || s.Id != haricSahipId));
+        }
+    }
+
+    public class EfHayvanRepository : EfRepository<Hayvan>, IHayvanRepository
+    {
+        public EfHayvanRepository(KlinikDbContext context) : base(context)
+        {
+        }
+
+        public List<Hayvan> DetayliListele()
+        {
+            return Tablo.Include(h => h.Sahip)
+                        .Include(h => h.Tur)
+                        .Include(h => h.Irk)
+                        .OrderBy(h => h.Ad)
+                        .ToList();
+        }
+
+        public List<Hayvan> SahibinHayvanlari(int sahipId)
+        {
+            return Tablo.Include(h => h.Tur)
+                        .Include(h => h.Irk)
+                        .Where(h => h.SahipId == sahipId)
+                        .OrderBy(h => h.Ad)
+                        .ToList();
+        }
+
+        public Hayvan GecmisiyleGetir(int hayvanId)
+        {
+            return Tablo.Include(h => h.Sahip)
+                        .Include(h => h.Tur)
+                        .Include(h => h.Irk)
+                        .Include(h => h.Muayeneler).ThenInclude(m => m.Veteriner)
+                        .Include(h => h.AsiKayitlari).ThenInclude(k => k.Asi)
+                        .FirstOrDefault(h => h.Id == hayvanId);
+        }
+    }
+
+    public class EfRandevuRepository : EfRepository<Randevu>, IRandevuRepository
+    {
+        public EfRandevuRepository(KlinikDbContext context) : base(context)
+        {
+        }
+
+        public List<Randevu> GunlukListele(DateTime gun)
+        {
+            DateTime baslangic = gun.Date;
+            DateTime bitis = baslangic.AddDays(1);
+            return Tablo.Include(r => r.Hayvan).ThenInclude(h => h.Sahip)
+                        .Include(r => r.Veteriner)
+                        .Where(r => r.BaslangicZamani >= baslangic && r.BaslangicZamani < bitis)
+                        .OrderBy(r => r.BaslangicZamani)
+                        .ToList();
+        }
+
+        public bool CakismaVarMi(Randevu randevu)
+        {
+            if (randevu == null) throw new ArgumentNullException(nameof(randevu));
+
+            // Aynı veterinerin o günkü iptal edilmemiş randevuları veritabanından çekilir,
+            // çakışma kontrolü Randevu sınıfının kendi metoduyla bellekte yapılır.
+            DateTime gun = randevu.BaslangicZamani.Date;
+            DateTime ertesiGun = gun.AddDays(1);
+            var ayniGunRandevular = Tablo
+                .Where(r => r.VeterinerId == randevu.VeterinerId
+                         && r.Id != randevu.Id
+                         && r.Durum != RandevuDurumu.IptalEdildi
+                         && r.BaslangicZamani >= gun.AddDays(-1)
+                         && r.BaslangicZamani < ertesiGun)
+                .ToList();
+
+            return ayniGunRandevular.Any(r => r.CakisiyorMu(randevu));
+        }
+    }
+
+    public class EfIlacRepository : EfRepository<Ilac>, IIlacRepository
+    {
+        public EfIlacRepository(KlinikDbContext context) : base(context)
+        {
+        }
+
+        public List<Ilac> KritikStoktakiler()
+        {
+            return Tablo.Where(i => i.StokMiktari <= i.KritikSeviye)
+                        .OrderBy(i => i.StokMiktari)
+                        .ToList();
+        }
+    }
+
+    public class EfAsiKaydiRepository : EfRepository<AsiKaydi>, IAsiKaydiRepository
+    {
+        public EfAsiKaydiRepository(KlinikDbContext context) : base(context)
+        {
+        }
+
+        public List<AsiKaydi> YaklasanAsilar(int gunSayisi)
+        {
+            if (gunSayisi < 0) throw new ArgumentOutOfRangeException(nameof(gunSayisi), "Gün sayısı negatif olamaz.");
+
+            DateTime sinir = DateTime.Today.AddDays(gunSayisi + 1);
+            return Tablo.Include(k => k.Hayvan).ThenInclude(h => h.Sahip)
+                        .Include(k => k.Asi)
+                        .Where(k => k.SonrakiTarih != null && k.SonrakiTarih < sinir)
+                        .OrderBy(k => k.SonrakiTarih)
+                        .ToList();
+        }
+    }
+}

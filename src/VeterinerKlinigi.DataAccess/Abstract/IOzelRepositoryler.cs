@@ -1,0 +1,48 @@
+using VeterinerKlinigi.Entities.Concrete;
+
+namespace VeterinerKlinigi.DataAccess.Abstract
+{
+    // Tabloya özgü sorgular. Her arayüz ortak IRepository<T> işlemlerini kalıtımla alır
+    // ve yalnızca kendine özel metotları ekler.
+
+    public interface ISahipRepository : IRepository<Sahip>
+    {
+        /// <summary>Sahipleri hayvanlarıyla birlikte getirir.</summary>
+        List<Sahip> HayvanlariylaListele();
+
+        /// <summary>Telefon başka bir aktif sahipte kayıtlı mı? (güncellemede kendisi hariç tutulur)</summary>
+        bool TelefonKullaniliyorMu(string telefon, int? haricSahipId = null);
+    }
+
+    public interface IHayvanRepository : IRepository<Hayvan>
+    {
+        /// <summary>Hayvanları sahip, tür ve ırk bilgileriyle getirir.</summary>
+        List<Hayvan> DetayliListele();
+
+        List<Hayvan> SahibinHayvanlari(int sahipId);
+
+        /// <summary>Hayvan kartı için muayene ve aşı geçmişiyle birlikte getirir.</summary>
+        Hayvan GecmisiyleGetir(int hayvanId);
+    }
+
+    public interface IRandevuRepository : IRepository<Randevu>
+    {
+        /// <summary>Verilen günün randevuları (hayvan, sahip, veteriner bilgisiyle).</summary>
+        List<Randevu> GunlukListele(DateTime gun);
+
+        /// <summary>Veterinerin o saat aralığında başka bir randevusu var mı?</summary>
+        bool CakismaVarMi(Randevu randevu);
+    }
+
+    public interface IIlacRepository : IRepository<Ilac>
+    {
+        /// <summary>Stoğu kritik seviyede veya altında olan ilaçlar.</summary>
+        List<Ilac> KritikStoktakiler();
+    }
+
+    public interface IAsiKaydiRepository : IRepository<AsiKaydi>
+    {
+        /// <summary>Önümüzdeki gün sayısı içinde yapılması gereken (veya gecikmiş) aşılar.</summary>
+        List<AsiKaydi> YaklasanAsilar(int gunSayisi);
+    }
+}
