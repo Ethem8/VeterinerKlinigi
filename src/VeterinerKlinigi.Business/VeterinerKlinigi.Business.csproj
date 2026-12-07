@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- İş kuralları katmanı: arayüzden gelen istekleri doğrular, kuralları uygular ve
+       veri erişim katmanını kullanır. Arayüz veritabanına doğrudan değil, bu katman
+       üzerinden erişir. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>VeterinerKlinigi.Business</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VeterinerKlinigi.Entities\VeterinerKlinigi.Entities.csproj" />
+    <ProjectReference Include="..\VeterinerKlinigi.DataAccess\VeterinerKlinigi.DataAccess.csproj" />
+  </ItemGroup>
+
+</Project>

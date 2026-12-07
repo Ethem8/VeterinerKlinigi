@@ -24,7 +24,7 @@ VeterinerKlinigi.slnx
 └── src/
     ├── VeterinerKlinigi.Entities     Varlık sınıfları (tablolar), arayüzler, enum'lar
     ├── VeterinerKlinigi.DataAccess   EF Core DbContext, yapılandırmalar, generic repository
-    ├── VeterinerKlinigi.Business     İş kuralları, doğrulama, servisler, yapay zeka servisi   (planlandı)
+    ├── VeterinerKlinigi.Business     İş kuralları, doğrulama, servisler (IslemSonucu), yapay zeka servisi
     └── VeterinerKlinigi.UI           DevExpress Windows Forms arayüzü
 ```
 

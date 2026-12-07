@@ -4,5 +4,6 @@
     <Project Path="src/VeterinerKlinigi.UI/VeterinerKlinigi.UI.csproj" />
     <Project Path="src/VeterinerKlinigi.Entities/VeterinerKlinigi.Entities.csproj" />
     <Project Path="src/VeterinerKlinigi.DataAccess/VeterinerKlinigi.DataAccess.csproj" />
+    <Project Path="src/VeterinerKlinigi.Business/VeterinerKlinigi.Business.csproj" />
   </Folder>
 </Solution>

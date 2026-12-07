@@ -27,6 +27,7 @@
   <ItemGroup>
     <ProjectReference Include="..\VeterinerKlinigi.Entities\VeterinerKlinigi.Entities.csproj" />
     <ProjectReference Include="..\VeterinerKlinigi.DataAccess\VeterinerKlinigi.DataAccess.csproj" />
+    <ProjectReference Include="..\VeterinerKlinigi.Business\VeterinerKlinigi.Business.csproj" />
   </ItemGroup>
 
 </Project>

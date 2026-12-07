@@ -1,0 +1,36 @@
+using VeterinerKlinigi.Business.Sonuclar;
+using VeterinerKlinigi.Entities.Abstract;
+using VeterinerKlinigi.Entities.Concrete;
+
+namespace VeterinerKlinigi.Business.Abstract
+{
+    /// <summary>Tüm servislerde ortak işlemler (generic arayüz).</summary>
+    public interface IServis<T> where T : BaseEntity
+    {
+        IslemSonucu<List<T>> Listele();
+
+        IslemSonucu<T> Getir(int id);
+
+        IslemSonucu Ekle(T entity);
+
+        IslemSonucu Guncelle(T entity);
+
+        IslemSonucu Sil(int id);
+    }
+
+    public interface ISahipServisi : IServis<Sahip>
+    {
+        /// <summary>Sahipleri hayvanlarıyla birlikte listeler.</summary>
+        IslemSonucu<List<Sahip>> HayvanlariylaListele();
+    }
+
+    public interface IHayvanServisi : IServis<Hayvan>
+    {
+        /// <summary>Hayvanları sahip, tür ve ırk bilgileriyle listeler.</summary>
+        IslemSonucu<List<Hayvan>> DetayliListele();
+
+        IslemSonucu<List<Hayvan>> SahibinHayvanlari(int sahipId);
+
+        IslemSonucu<Hayvan> GecmisiyleGetir(int hayvanId);
+    }
+}
