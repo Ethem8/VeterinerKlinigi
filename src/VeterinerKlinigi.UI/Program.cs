@@ -1,3 +1,4 @@
+﻿using DevExpress.LookAndFeel;
 using VeterinerKlinigi.DataAccess.Context;
 
 namespace VeterinerKlinigi.UI
@@ -14,12 +15,15 @@ namespace VeterinerKlinigi.UI
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
+            // DevExpress görünümü: tüm formlarda modern Windows 11 tarzı tema.
+            UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
+
             if (!VeritabaniniHazirla())
             {
                 return;
             }
 
-            Application.Run(new Form1());
+            Application.Run(new AnaForm());
         }
 
         /// <summary>

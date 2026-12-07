@@ -11,6 +11,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- DevExpress WinForms bileşenleri (NuGet.org, v26.1). Design paketi Visual Studio
+         tasarımcı desteğini de getirir. Lisans anahtarı %AppData%\DevExpress\DevExpress_License.txt -->
+    <PackageReference Include="DevExpress.Win.Design" Version="26.1.6" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- Paket Yöneticisi Konsolu'ndaki Add-Migration / Update-Database komutları (Design paketini de getirir) -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.0">
       <PrivateAssets>all</PrivateAssets>

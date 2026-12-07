@@ -16,11 +16,11 @@ Föyde "projenin tek seferde yüklenmesi değil, süreç içinde gelişmesi bekl
 - [x] 29 Kas · İlk migration ve örnek veri. Uygulama çalıştırıldı; veritabanı oluştu, örnek veriler girdi
 - [x] 1 Ara · Generic `IRepository<T>` / `EfRepository<T>` ve tabloya özel repository'ler (sahip, hayvan, randevu, ilaç, aşı kaydı)
 
-*(30 Kasım ve 2–3 Aralık'ta çalışılmadı.)*
+*(30 Kasım ve 2–6 Aralık'ta çalışılmadı; aradaki adımlar sonraki günlerde ikişer adımla telafi ediliyor.)*
 
 ## 1. Hafta · 4 – 6 Aralık: DevExpress ve iş katmanı
 
-- [ ] 4 Ara · **DevExpress kurulumu**, UI'ın DevExpress'e ve veri katmanına bağlanması
+- [x] 7 Ara · **DevExpress** (NuGet.org, v26.1 deneme lisansı), UI'ın DevExpress'e ve veri katmanına bağlanması *(4 Ara'dan kaydı)*
 - [ ] 5 Ara · Business katmanı: `IslemSonucu`, servis temel sınıfı, Sahip ve Hayvan servisleri (aynı telefon iki sahipte olamaz vb.)
 - [ ] 6 Ara · Ana form: DevExpress `RibbonForm`, menü ve sekmeli yapı
 
