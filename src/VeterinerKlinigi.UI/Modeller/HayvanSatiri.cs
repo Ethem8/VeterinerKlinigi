@@ -9,6 +9,7 @@ namespace VeterinerKlinigi.UI.Modeller
     {
         public HayvanSatiri(Hayvan hayvan)
         {
+            Kaynak = hayvan;
             Id = hayvan.Id;
             Ad = hayvan.Ad;
             Tur = hayvan.Tur?.Ad;
@@ -18,7 +19,11 @@ namespace VeterinerKlinigi.UI.Modeller
             Kilo = hayvan.KiloKg;
             Sahip = hayvan.Sahip?.AdSoyad;
             Telefon = hayvan.Sahip?.Telefon;
+            Mikrocip = hayvan.MikrocipNo;
         }
+
+        [Browsable(false)]
+        public Hayvan Kaynak { get; }
 
         [DisplayName("No")]
         public int Id { get; }
@@ -46,6 +51,9 @@ namespace VeterinerKlinigi.UI.Modeller
 
         [DisplayName("Sahip Telefonu")]
         public string Telefon { get; }
+
+        [DisplayName("Mikroçip")]
+        public string Mikrocip { get; }
 
         /// <summary>Enum adları Türkçe karakter içeremediği için ekranda gösterilecek metin.</summary>
         public static string CinsiyetMetni(Cinsiyet cinsiyet)

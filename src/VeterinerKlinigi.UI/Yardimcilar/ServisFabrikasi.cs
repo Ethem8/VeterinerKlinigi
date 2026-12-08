@@ -17,6 +17,11 @@ namespace VeterinerKlinigi.UI.Yardimcilar
             return new SahipServisi(new EfSahipRepository(context), new EfHayvanRepository(context));
         }
 
+        public static TurServisi TurServisi(KlinikDbContext context)
+        {
+            return new TurServisi(new EfRepository<Tur>(context), new EfRepository<Irk>(context));
+        }
+
         public static HayvanServisi HayvanServisi(KlinikDbContext context)
         {
             return new HayvanServisi(

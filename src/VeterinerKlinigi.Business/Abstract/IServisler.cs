@@ -33,4 +33,10 @@ namespace VeterinerKlinigi.Business.Abstract
 
         IslemSonucu<Hayvan> GecmisiyleGetir(int hayvanId);
     }
+
+    public interface ITurServisi : IServis<Tur>
+    {
+        /// <summary>Tüm ırklar (türüne göre süzmek için TurId bilgisiyle).</summary>
+        IslemSonucu<List<Irk>> IrklariListele();
+    }
 }

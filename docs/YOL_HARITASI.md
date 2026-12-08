@@ -27,7 +27,7 @@ Föyde "projenin tek seferde yüklenmesi değil, süreç içinde gelişmesi bekl
 ## 2. Hafta · 7 – 13 Aralık: Ekranlar ve klinik süreçleri
 
 - [x] 8 Ara · Sahipler ekranı: `GridControl` ile listele / ekle / güncelle / sil, `LayoutControl` detay formu ve girdi doğrulama *(7 Ara'dan kaydı)*
-- [ ] 8 Ara · Hayvanlar ekranı: tür/ırk seçimi (`LookUpEdit`), sahip bağlantısı
+- [x] 8 Ara · Hayvanlar ekranı: tür/ırk seçimi (`LookUpEdit`), sahip bağlantısı
 - [ ] 9 Ara · Hayvan kartı (muayene ve aşı geçmişi) ve tanımlar ekranı (veterinerler, türler/ırklar, aşı türleri)
 - [ ] 10 Ara · Randevu servisi (çakışma kontrolü, durum geçişleri) ve DevExpress `SchedulerControl` takvimi
 - [ ] 11 Ara · Muayene formu: şikayet, bulgu, tanı, tedavi, ücret
