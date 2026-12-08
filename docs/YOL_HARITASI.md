@@ -22,11 +22,11 @@ Föyde "projenin tek seferde yüklenmesi değil, süreç içinde gelişmesi bekl
 
 - [x] 7 Ara · **DevExpress** (NuGet.org, v26.1 deneme lisansı), UI'ın DevExpress'e ve veri katmanına bağlanması *(4 Ara'dan kaydı)*
 - [x] 7 Ara · Business katmanı: `IslemSonucu`, servis temel sınıfı, Sahip ve Hayvan servisleri (aynı telefon iki sahipte olamaz vb.) *(5 Ara'dan kaydı)*
-- [ ] 6 Ara · Ana form: DevExpress `RibbonForm`, menü ve sekmeli yapı
+- [x] 8 Ara · Ana form: DevExpress `RibbonForm`, menü ve sekmeli yapı *(6 Ara'dan kaydı)*
 
 ## 2. Hafta · 7 – 13 Aralık: Ekranlar ve klinik süreçleri
 
-- [ ] 7 Ara · Sahipler ekranı: `GridControl` ile listele / ekle / güncelle / sil, `LayoutControl` detay formu ve girdi doğrulama
+- [x] 8 Ara · Sahipler ekranı: `GridControl` ile listele / ekle / güncelle / sil, `LayoutControl` detay formu ve girdi doğrulama *(7 Ara'dan kaydı)*
 - [ ] 8 Ara · Hayvanlar ekranı: tür/ırk seçimi (`LookUpEdit`), sahip bağlantısı
 - [ ] 9 Ara · Hayvan kartı (muayene ve aşı geçmişi) ve tanımlar ekranı (veterinerler, türler/ırklar, aşı türleri)
 - [ ] 10 Ara · Randevu servisi (çakışma kontrolü, durum geçişleri) ve DevExpress `SchedulerControl` takvimi

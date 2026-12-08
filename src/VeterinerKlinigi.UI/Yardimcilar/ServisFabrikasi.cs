@@ -1,0 +1,30 @@
+using VeterinerKlinigi.Business.Concrete;
+using VeterinerKlinigi.DataAccess.Concrete;
+using VeterinerKlinigi.DataAccess.Context;
+using VeterinerKlinigi.Entities.Concrete;
+
+namespace VeterinerKlinigi.UI.Yardimcilar
+{
+    /// <summary>
+    /// Servis nesnelerini repository'leriyle birlikte tek yerde oluşturur.
+    /// Formlar her işlem için kısa ömürlü bir KlinikDbContext açar ve servisi buradan alır;
+    /// böylece başarısız bir kaydın yarım kalan değişiklikleri sonraki işlemlere karışmaz.
+    /// </summary>
+    public static class ServisFabrikasi
+    {
+        public static SahipServisi SahipServisi(KlinikDbContext context)
+        {
+            return new SahipServisi(new EfSahipRepository(context), new EfHayvanRepository(context));
+        }
+
+        public static HayvanServisi HayvanServisi(KlinikDbContext context)
+        {
+            return new HayvanServisi(
+                new EfHayvanRepository(context),
+                new EfSahipRepository(context),
+                new EfRepository<Tur>(context),
+                new EfRepository<Irk>(context),
+                new EfRandevuRepository(context));
+        }
+    }
+}

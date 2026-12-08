@@ -17,59 +17,104 @@ namespace VeterinerKlinigi.UI
 
         private void InitializeComponent()
         {
-            gridHayvanlar = new DevExpress.XtraGrid.GridControl();
-            gridViewHayvanlar = new DevExpress.XtraGrid.Views.Grid.GridView();
-            lblBaslik = new DevExpress.XtraEditors.LabelControl();
-            ((System.ComponentModel.ISupportInitialize)gridHayvanlar).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridViewHayvanlar).BeginInit();
+            components = new System.ComponentModel.Container();
+            ribbon = new DevExpress.XtraBars.Ribbon.RibbonControl();
+            btnSahipler = new DevExpress.XtraBars.BarButtonItem();
+            btnHastalar = new DevExpress.XtraBars.BarButtonItem();
+            bsiVeritabani = new DevExpress.XtraBars.BarStaticItem();
+            pageKlinik = new DevExpress.XtraBars.Ribbon.RibbonPage();
+            grpKayitlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            statusBar = new DevExpress.XtraBars.Ribbon.RibbonStatusBar();
+            tabbedMdi = new DevExpress.XtraTabbedMdi.XtraTabbedMdiManager(components);
+            ((System.ComponentModel.ISupportInitialize)ribbon).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)tabbedMdi).BeginInit();
             SuspendLayout();
             //
-            // lblBaslik
+            // ribbon
             //
-            lblBaslik.Appearance.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            lblBaslik.Appearance.Options.UseFont = true;
-            lblBaslik.Dock = System.Windows.Forms.DockStyle.Top;
-            lblBaslik.Name = "lblBaslik";
-            lblBaslik.Padding = new System.Windows.Forms.Padding(12, 10, 12, 10);
-            lblBaslik.Text = "Hastalar (Hayvanlar)";
+            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { btnSahipler, btnHastalar, bsiVeritabani });
+            ribbon.MaxItemId = 4;
+            ribbon.Name = "ribbon";
+            ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { pageKlinik });
+            ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
+            ribbon.ToolbarLocation = DevExpress.XtraBars.Ribbon.RibbonQuickAccessToolbarLocation.Hidden;
+            ribbon.StatusBar = statusBar;
             //
-            // gridHayvanlar
+            // btnSahipler
             //
-            gridHayvanlar.Dock = System.Windows.Forms.DockStyle.Fill;
-            gridHayvanlar.MainView = gridViewHayvanlar;
-            gridHayvanlar.Name = "gridHayvanlar";
-            gridHayvanlar.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridViewHayvanlar });
+            btnSahipler.Caption = "Sahipler";
+            btnSahipler.Id = 1;
+            btnSahipler.Name = "btnSahipler";
+            btnSahipler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnSahipler.ItemClick += btnSahipler_ItemClick;
             //
-            // gridViewHayvanlar
+            // btnHastalar
             //
-            gridViewHayvanlar.GridControl = gridHayvanlar;
-            gridViewHayvanlar.Name = "gridViewHayvanlar";
-            gridViewHayvanlar.OptionsBehavior.Editable = false;
-            gridViewHayvanlar.OptionsView.ShowAutoFilterRow = true;
-            gridViewHayvanlar.OptionsView.ShowGroupPanel = true;
+            btnHastalar.Caption = "Hastalar";
+            btnHastalar.Id = 2;
+            btnHastalar.Name = "btnHastalar";
+            btnHastalar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnHastalar.ItemClick += btnHastalar_ItemClick;
+            //
+            // bsiVeritabani
+            //
+            bsiVeritabani.Caption = "Veritabanı";
+            bsiVeritabani.Id = 3;
+            bsiVeritabani.Name = "bsiVeritabani";
+            //
+            // pageKlinik
+            //
+            pageKlinik.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { grpKayitlar });
+            pageKlinik.Name = "pageKlinik";
+            pageKlinik.Text = "Klinik";
+            //
+            // grpKayitlar
+            //
+            grpKayitlar.ItemLinks.Add(btnSahipler);
+            grpKayitlar.ItemLinks.Add(btnHastalar);
+            grpKayitlar.Name = "grpKayitlar";
+            grpKayitlar.Text = "Kayıtlar";
+            //
+            // statusBar
+            //
+            statusBar.ItemLinks.Add(bsiVeritabani);
+            statusBar.Name = "statusBar";
+            statusBar.Ribbon = ribbon;
+            //
+            // tabbedMdi
+            //
+            tabbedMdi.MdiParent = this;
             //
             // AnaForm
             //
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(1000, 600);
-            Controls.Add(gridHayvanlar);
-            Controls.Add(lblBaslik);
+            ClientSize = new System.Drawing.Size(1200, 720);
+            Controls.Add(statusBar);
+            Controls.Add(ribbon);
+            IsMdiContainer = true;
             Name = "AnaForm";
+            Ribbon = ribbon;
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            StatusBar = statusBar;
             Text = "Veteriner Kliniği Yönetim Sistemi";
+            WindowState = System.Windows.Forms.FormWindowState.Maximized;
             Load += AnaForm_Load;
-            FormClosed += AnaForm_FormClosed;
-            ((System.ComponentModel.ISupportInitialize)gridHayvanlar).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridViewHayvanlar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)ribbon).EndInit();
+            ((System.ComponentModel.ISupportInitialize)tabbedMdi).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DevExpress.XtraGrid.GridControl gridHayvanlar;
-        private DevExpress.XtraGrid.Views.Grid.GridView gridViewHayvanlar;
-        private DevExpress.XtraEditors.LabelControl lblBaslik;
+        private DevExpress.XtraBars.Ribbon.RibbonControl ribbon;
+        private DevExpress.XtraBars.BarButtonItem btnSahipler;
+        private DevExpress.XtraBars.BarButtonItem btnHastalar;
+        private DevExpress.XtraBars.BarStaticItem bsiVeritabani;
+        private DevExpress.XtraBars.Ribbon.RibbonPage pageKlinik;
+        private DevExpress.XtraBars.Ribbon.RibbonPageGroup grpKayitlar;
+        private DevExpress.XtraBars.Ribbon.RibbonStatusBar statusBar;
+        private DevExpress.XtraTabbedMdi.XtraTabbedMdiManager tabbedMdi;
     }
 }
