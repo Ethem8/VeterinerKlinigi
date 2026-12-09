@@ -56,6 +56,8 @@ namespace VeterinerKlinigi.DataAccess.Concrete
                         .Include(h => h.Irk)
                         .Include(h => h.Muayeneler).ThenInclude(m => m.Veteriner)
                         .Include(h => h.AsiKayitlari).ThenInclude(k => k.Asi)
+                        .Include(h => h.Randevular).ThenInclude(r => r.Veteriner)
+                        .AsSplitQuery() // birden çok liste tek sorguda birleşince satırlar katlanmasın
                         .FirstOrDefault(h => h.Id == hayvanId);
         }
     }

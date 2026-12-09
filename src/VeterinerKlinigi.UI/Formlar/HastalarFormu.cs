@@ -210,6 +210,7 @@ namespace VeterinerKlinigi.UI.Formlar
 
             grpDetay.Text = "Hasta Bilgileri — " + hayvan.Ad;
             btnSil.Enabled = true;
+            btnKart.Enabled = true;
         }
 
         private void FormuTemizle()
@@ -230,6 +231,7 @@ namespace VeterinerKlinigi.UI.Formlar
 
             grpDetay.Text = "Yeni Hasta";
             btnSil.Enabled = false;
+            btnKart.Enabled = false;
         }
 
         // ---------- Butonlar ----------
@@ -287,6 +289,35 @@ namespace VeterinerKlinigi.UI.Formlar
             }
 
             Listele(0);
+        }
+
+        /// <summary>Satıra çift tıklanınca hasta kartı açılır (başlık veya boş alana değil).</summary>
+        private void gridViewHayvanlar_DoubleClick(object sender, EventArgs e)
+        {
+            var bilgi = gridViewHayvanlar.CalcHitInfo(gridHayvanlar.PointToClient(MousePosition));
+            if (bilgi.InRow)
+            {
+                KartiAc();
+            }
+        }
+
+        private void btnKart_Click(object sender, EventArgs e)
+        {
+            KartiAc();
+        }
+
+        private void KartiAc()
+        {
+            if (_seciliHayvanId == 0)
+            {
+                Mesaj.Hata(this, "Önce listeden bir hasta seçin.");
+                return;
+            }
+
+            using (var kart = new HayvanKartiFormu(_seciliHayvanId))
+            {
+                kart.ShowDialog(this);
+            }
         }
 
         /// <summary>

@@ -8,6 +8,7 @@ namespace VeterinerKlinigi.UI.Yardimcilar
     {
         public const string Sahipler = "svgimages/business objects/bo_customer.svg";
         public const string Hastalar = "svgimages/business objects/bo_contact.svg";
+        public const string Tanimlar = "svgimages/business objects/bo_category.svg";
 
         /// <summary>Simge bulunamazsa null döner; buton simgesiz görünür ama uygulama çalışmaya devam eder.</summary>
         public static SvgImage Getir(string yol)

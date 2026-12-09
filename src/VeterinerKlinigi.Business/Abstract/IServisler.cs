@@ -39,4 +39,9 @@ namespace VeterinerKlinigi.Business.Abstract
         /// <summary>Tüm ırklar (türüne göre süzmek için TurId bilgisiyle).</summary>
         IslemSonucu<List<Irk>> IrklariListele();
     }
+
+    public interface IIrkServisi : IServis<Irk>
+    {
+        IslemSonucu<List<Irk>> TurunIrklari(int turId);
+    }
 }

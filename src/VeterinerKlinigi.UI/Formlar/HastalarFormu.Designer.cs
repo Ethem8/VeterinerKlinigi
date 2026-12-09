@@ -36,6 +36,7 @@ namespace VeterinerKlinigi.UI.Formlar
             btnYeni = new DevExpress.XtraEditors.SimpleButton();
             btnKaydet = new DevExpress.XtraEditors.SimpleButton();
             btnSil = new DevExpress.XtraEditors.SimpleButton();
+            btnKart = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)gridHayvanlar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridViewHayvanlar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)grpDetay).BeginInit();
@@ -61,6 +62,7 @@ namespace VeterinerKlinigi.UI.Formlar
             gridViewHayvanlar.OptionsView.ShowAutoFilterRow = true;
             gridViewHayvanlar.OptionsView.ShowGroupPanel = true;
             gridViewHayvanlar.FocusedRowChanged += gridViewHayvanlar_FocusedRowChanged;
+            gridViewHayvanlar.DoubleClick += gridViewHayvanlar_DoubleClick;
             //
             // grpDetay
             //
@@ -107,6 +109,7 @@ namespace VeterinerKlinigi.UI.Formlar
             pnlButonlar.Controls.Add(btnYeni);
             pnlButonlar.Controls.Add(btnKaydet);
             pnlButonlar.Controls.Add(btnSil);
+            pnlButonlar.Controls.Add(btnKart);
             pnlButonlar.Dock = System.Windows.Forms.DockStyle.Bottom;
             pnlButonlar.Name = "pnlButonlar";
             pnlButonlar.Size = new System.Drawing.Size(376, 50);
@@ -115,25 +118,33 @@ namespace VeterinerKlinigi.UI.Formlar
             //
             btnYeni.Location = new System.Drawing.Point(10, 10);
             btnYeni.Name = "btnYeni";
-            btnYeni.Size = new System.Drawing.Size(110, 30);
+            btnYeni.Size = new System.Drawing.Size(80, 30);
             btnYeni.Text = "Yeni";
             btnYeni.Click += btnYeni_Click;
             //
             // btnKaydet
             //
-            btnKaydet.Location = new System.Drawing.Point(130, 10);
+            btnKaydet.Location = new System.Drawing.Point(96, 10);
             btnKaydet.Name = "btnKaydet";
-            btnKaydet.Size = new System.Drawing.Size(110, 30);
+            btnKaydet.Size = new System.Drawing.Size(80, 30);
             btnKaydet.Text = "Kaydet";
             btnKaydet.Click += btnKaydet_Click;
             //
             // btnSil
             //
-            btnSil.Location = new System.Drawing.Point(250, 10);
+            btnSil.Location = new System.Drawing.Point(182, 10);
             btnSil.Name = "btnSil";
-            btnSil.Size = new System.Drawing.Size(110, 30);
+            btnSil.Size = new System.Drawing.Size(80, 30);
             btnSil.Text = "Sil";
             btnSil.Click += btnSil_Click;
+            //
+            // btnKart
+            //
+            btnKart.Location = new System.Drawing.Point(268, 10);
+            btnKart.Name = "btnKart";
+            btnKart.Size = new System.Drawing.Size(98, 30);
+            btnKart.Text = "Hasta Kartı";
+            btnKart.Click += btnKart_Click;
             //
             // HastalarFormu
             //
@@ -178,5 +189,6 @@ namespace VeterinerKlinigi.UI.Formlar
         private DevExpress.XtraEditors.SimpleButton btnYeni;
         private DevExpress.XtraEditors.SimpleButton btnKaydet;
         private DevExpress.XtraEditors.SimpleButton btnSil;
+        private DevExpress.XtraEditors.SimpleButton btnKart;
     }
 }

@@ -28,7 +28,7 @@ Föyde "projenin tek seferde yüklenmesi değil, süreç içinde gelişmesi bekl
 
 - [x] 8 Ara · Sahipler ekranı: `GridControl` ile listele / ekle / güncelle / sil, `LayoutControl` detay formu ve girdi doğrulama *(7 Ara'dan kaydı)*
 - [x] 8 Ara · Hayvanlar ekranı: tür/ırk seçimi (`LookUpEdit`), sahip bağlantısı
-- [ ] 9 Ara · Hayvan kartı (muayene ve aşı geçmişi) ve tanımlar ekranı (veterinerler, türler/ırklar, aşı türleri)
+- [x] 9 Ara · Hayvan kartı (randevu, muayene ve aşı geçmişi) ve tür/ırk tanımları ekranı *(veteriner tanımları 10 Ara randevu adımına, aşı türleri 13 Ara aşı adımına taşındı)*
 - [ ] 10 Ara · Randevu servisi (çakışma kontrolü, durum geçişleri) ve DevExpress `SchedulerControl` takvimi
 - [ ] 11 Ara · Muayene formu: şikayet, bulgu, tanı, tedavi, ücret
 - [ ] 12 Ara · Reçete: muayeneye ilaç ekleme, stoktan otomatik düşme (transaction)

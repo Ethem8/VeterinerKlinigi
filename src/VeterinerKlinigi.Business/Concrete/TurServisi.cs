@@ -9,11 +9,13 @@ namespace VeterinerKlinigi.Business.Concrete
     public class TurServisi : ServisTemeli<Tur>, ITurServisi
     {
         private readonly IRepository<Irk> _irkRepository;
+        private readonly IHayvanRepository _hayvanRepository;
 
-        public TurServisi(IRepository<Tur> turRepository, IRepository<Irk> irkRepository)
+        public TurServisi(IRepository<Tur> turRepository, IRepository<Irk> irkRepository, IHayvanRepository hayvanRepository)
             : base(turRepository)
         {
             _irkRepository = irkRepository ?? throw new ArgumentNullException(nameof(irkRepository));
+            _hayvanRepository = hayvanRepository ?? throw new ArgumentNullException(nameof(hayvanRepository));
         }
 
         protected override string KayitAdi
@@ -45,6 +47,23 @@ namespace VeterinerKlinigi.Business.Concrete
             if (Repository.VarMi(t => t.Ad == tur.Ad && t.Id != tur.Id))
             {
                 return tur.Ad + " türü zaten kayıtlı.";
+            }
+            return null;
+        }
+
+        /// <summary>Hayvanı veya ırkı olan tür silinemez (önce bunlar silinmeli).</summary>
+        protected override string SilmeKurallari(Tur tur)
+        {
+            int hayvanSayisi = _hayvanRepository.Say(h => h.TurId == tur.Id);
+            if (hayvanSayisi > 0)
+            {
+                return tur.Ad + " türünde " + hayvanSayisi + " kayıtlı hayvan var; bu tür silinemez.";
+            }
+
+            int irkSayisi = _irkRepository.Say(i => i.TurId == tur.Id);
+            if (irkSayisi > 0)
+            {
+                return tur.Ad + " türünün " + irkSayisi + " ırkı var. Önce ırklarını silin.";
             }
             return null;
         }
