@@ -19,6 +19,80 @@ namespace VeterinerKlinigi.DataAccess.Context
             {
                 OrnekVerileriEkle(context);
             }
+
+            // Önceki sürümlerde oluşturulmuş veritabanlarında da hasta kartları boş görünmesin.
+            if (!context.Muayeneler.IgnoreQueryFilters().Any() && !context.AsiKayitlari.IgnoreQueryFilters().Any())
+            {
+                GecmisOrnekleriniEkle(context);
+            }
+        }
+
+        /// <summary>
+        /// Örnek hastalara geçmiş muayene ve aşı kayıtları ekler (tarihler bugüne göre hesaplanır).
+        /// Bir aşının sonraki dozu bilerek geçmiş bırakılır; "geciken aşı" uyarısı böyle görülebilir.
+        /// </summary>
+        private static void GecmisOrnekleriniEkle(KlinikDbContext context)
+        {
+            Hayvan pamuk = context.Hayvanlar.FirstOrDefault(h => h.Ad == "Pamuk");
+            Hayvan karabas = context.Hayvanlar.FirstOrDefault(h => h.Ad == "Karabaş");
+            Hayvan duman = context.Hayvanlar.FirstOrDefault(h => h.Ad == "Duman");
+            Hayvan mavis = context.Hayvanlar.FirstOrDefault(h => h.Ad == "Maviş");
+            Hayvan lokum = context.Hayvanlar.FirstOrDefault(h => h.Ad == "Lokum");
+            Veteriner ayse = context.Veterinerler.FirstOrDefault(v => v.Ad == "Ayşe");
+            Veteriner mehmet = context.Veterinerler.FirstOrDefault(v => v.Ad == "Mehmet");
+
+            if (ayse == null || mehmet == null)
+            {
+                return; // Örnek veriler silinmiş ya da değiştirilmiş; bu adım atlanır.
+            }
+
+            DateTime bugun = DateTime.Today;
+
+            MuayeneEkle(context, pamuk, ayse, bugun.AddDays(-180).AddHours(10), "Yıllık kontrol",
+                "Genel durum iyi, kilo ve ateş normal.", "Sağlıklı", "Kuduz aşısı yapıldı.", 450m);
+            MuayeneEkle(context, karabas, mehmet, bugun.AddDays(-67).AddHours(15), "Sağ ön bacakta topallama",
+                "Bilekte hafif şişlik, kırık bulgusu yok.", "Hafif burkulma", "Meloksikam 5 gün, 1 hafta istirahat.", 600m);
+            MuayeneEkle(context, duman, ayse, bugun.AddDays(-34).AddHours(11), "Kusma, iştahsızlık",
+                "Karın palpasyonu normal, ateş yok.", "Tüy yumağı", "Malt macunu ve sık tarama önerildi.", 350m);
+            MuayeneEkle(context, mavis, ayse, bugun.AddDays(-86).AddHours(14), "Gagada uzama",
+                "Üst gaga aşırı uzamış.", "Gaga aşırı uzaması", "Gaga törpülendi, mineral taşı önerildi.", 250m);
+            MuayeneEkle(context, lokum, mehmet, bugun.AddDays(-140).AddHours(16), "Kontrol ve tırnak kesimi",
+                "Dişler ve tüyler sağlıklı.", "Sağlıklı", "Tırnaklar kesildi.", 200m);
+
+            AsiEkle(context, pamuk, ayse, "Kedi Karma (FVRCP)", bugun.AddDays(-372)); // sonraki doz 7 gün gecikmiş
+            AsiEkle(context, pamuk, ayse, "Kuduz", bugun.AddDays(-180));
+            AsiEkle(context, karabas, mehmet, "Kuduz", bugun.AddDays(-270));
+            AsiEkle(context, karabas, mehmet, "İç Parazit", bugun.AddDays(-110));       // sonraki doz 20 gün gecikmiş
+            AsiEkle(context, duman, ayse, "Kedi Karma (FVRCP)", bugun.AddDays(-300));
+            AsiEkle(context, lokum, mehmet, "Dış Parazit", bugun.AddDays(-38));
+
+            context.SaveChanges();
+        }
+
+        private static void MuayeneEkle(KlinikDbContext context, Hayvan hayvan, Veteriner veteriner, DateTime tarih,
+                                        string sikayet, string bulgular, string tani, string tedavi, decimal ucret)
+        {
+            if (hayvan == null)
+            {
+                return;
+            }
+            context.Muayeneler.Add(new Muayene
+            {
+                Hayvan = hayvan, Veteriner = veteriner, Tarih = tarih,
+                Sikayet = sikayet, Bulgular = bulgular, Tani = tani, Tedavi = tedavi, Ucret = ucret
+            });
+        }
+
+        private static void AsiEkle(KlinikDbContext context, Hayvan hayvan, Veteriner veteriner, string asiAdi, DateTime tarih)
+        {
+            Asi asi = context.Asilar.FirstOrDefault(a => a.Ad == asiAdi);
+            if (hayvan == null || asi == null)
+            {
+                return;
+            }
+            var kayit = new AsiKaydi { Hayvan = hayvan, Asi = asi, Veteriner = veteriner, UygulamaTarihi = tarih };
+            kayit.SonrakiTarihiHesapla();
+            context.AsiKayitlari.Add(kayit);
         }
 
         private static void OrnekVerileriEkle(KlinikDbContext context)
