@@ -1,0 +1,335 @@
+using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Controls;
+using DevExpress.XtraLayout;
+using VeterinerKlinigi.DataAccess.Context;
+using VeterinerKlinigi.Entities.Concrete;
+using VeterinerKlinigi.UI.Modeller;
+using VeterinerKlinigi.UI.Yardimcilar;
+
+namespace VeterinerKlinigi.UI.Formlar
+{
+    /// <summary>
+    /// Muayene ve reçete penceresi. Yeni muayenede reçeteye ilaç eklenir; kaydedince ilaçlar stoktan düşer
+    /// ve randevudan açıldıysa randevu "Tamamlandı" olur. Kaydedilmiş muayenede sadece metinler ve ücret
+    /// düzenlenebilir (reçete stokla bağlantılı olduğu için değiştirilemez).
+    /// </summary>
+    public partial class MuayeneFormu : XtraForm
+    {
+        private readonly int _muayeneId;
+        private readonly int _randevuId;
+        private readonly int _hayvanId;
+
+        /// <summary>Reçeteye eklenebilecek ilaçlar (Id → ilaç), stok ve fiyat kontrolü için.</summary>
+        private Dictionary<int, Ilac> _ilaclar = new Dictionary<int, Ilac>();
+        private readonly List<ReceteSatiri> _recete = new List<ReceteSatiri>();
+
+        /// <param name="muayeneId">0 değilse kayıtlı muayene açılır.</param>
+        /// <param name="randevuId">Randevudan başlatılan yeni muayene (hasta ve veteriner dolu gelir).</param>
+        /// <param name="hayvanId">Belirli bir hasta için yeni muayene.</param>
+        public MuayeneFormu(int muayeneId = 0, int randevuId = 0, int hayvanId = 0)
+        {
+            _muayeneId = muayeneId;
+            _randevuId = randevuId;
+            _hayvanId = hayvanId;
+            InitializeComponent();
+        }
+
+        private bool YeniMi
+        {
+            get { return _muayeneId == 0; }
+        }
+
+        private void MuayeneFormu_Load(object sender, EventArgs e)
+        {
+            EditorleriAyarla();
+            DuzeniKur();
+            if (!SecimListeleriniYukle())
+            {
+                BeginInvoke(new Action(Close));
+                return;
+            }
+
+            if (YeniMi)
+            {
+                Text = "Yeni Muayene";
+                lblTarih.Text = "Tarih: " + DateTime.Now.ToString("dd.MM.yyyy HH:mm");
+                if (_randevuId != 0)
+                {
+                    RandevudanDoldur();
+                }
+                else if (_hayvanId != 0)
+                {
+                    lkpHayvan.EditValue = _hayvanId;
+                }
+            }
+            else
+            {
+                MuayeneyiYukle();
+            }
+
+            ReceteyiGoster();
+        }
+
+        private void EditorleriAyarla()
+        {
+            LookUpAyarla(lkpHayvan, "Hasta seçin");
+            LookUpAyarla(lkpVeteriner, "Veteriner seçin");
+            LookUpAyarla(lkpIlac, "Reçeteye eklenecek ilacı seçin");
+
+            spnUcret.Properties.IsFloatValue = true;
+            spnUcret.Properties.MinValue = 0;
+            spnUcret.Properties.MaxValue = 100000;
+            spnUcret.Properties.Increment = 50;
+            spnUcret.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            spnUcret.Properties.DisplayFormat.FormatString = "N2";
+
+            spnMiktar.Properties.IsFloatValue = false;
+            spnMiktar.Properties.MinValue = 1;
+            spnMiktar.Properties.MaxValue = 1000;
+            spnMiktar.EditValue = 1;
+        }
+
+        private static void LookUpAyarla(LookUpEdit liste, string bosMetin)
+        {
+            liste.Properties.DisplayMember = "Ad";
+            liste.Properties.ValueMember = "Id";
+            liste.Properties.Columns.Clear();
+            liste.Properties.Columns.Add(new LookUpColumnInfo("Ad"));
+            liste.Properties.ShowHeader = false;
+            liste.Properties.ShowFooter = false;
+            liste.Properties.NullText = bosMetin;
+        }
+
+        private void DuzeniKur()
+        {
+            layoutDetay.BeginUpdate();
+            try
+            {
+                Root.AddItem("Hasta *", lkpHayvan);
+                Root.AddItem("Veteriner *", lkpVeteriner);
+                LayoutControlItem tarih = Root.AddItem(string.Empty, lblTarih);
+                tarih.TextVisible = false;
+                Yukseklik(Root.AddItem("Şikayet *", memoSikayet), 50);
+                Yukseklik(Root.AddItem("Bulgular", memoBulgular), 80);
+                Root.AddItem("Tanı", txtTani);
+                Yukseklik(Root.AddItem("Tedavi / Öneri", memoTedavi), 70);
+                Root.AddItem("Muayene Ücreti (₺)", spnUcret);
+                Root.AddItem(new EmptySpaceItem());
+            }
+            finally
+            {
+                layoutDetay.EndUpdate();
+            }
+        }
+
+        private static void Yukseklik(LayoutControlItem oge, int yukseklik)
+        {
+            oge.SizeConstraintsType = SizeConstraintsType.Custom;
+            oge.MinSize = new Size(100, yukseklik);
+            oge.MaxSize = new Size(0, yukseklik);
+        }
+
+        // ---------- Veri ----------
+
+        private bool SecimListeleriniYukle()
+        {
+            using (var context = new KlinikDbContext())
+            {
+                var hayvanlar = ServisFabrikasi.HayvanServisi(context).DetayliListele();
+                var veterinerler = ServisFabrikasi.VeterinerServisi(context).Listele();
+                var ilaclar = ServisFabrikasi.MuayeneServisi(context).KullanilabilirIlaclar();
+                if (!hayvanlar.Basarili || !veterinerler.Basarili || !ilaclar.Basarili)
+                {
+                    Mesaj.Hata(this, "Hasta, veteriner veya ilaç listesi yüklenemedi.");
+                    return false;
+                }
+
+                lkpHayvan.Properties.DataSource = hayvanlar.Veri.OrderBy(h => h.Ad)
+                    .Select(h => new SecimOgesi(h.Id, h.Ad + " (" + h.Tur?.Ad + ")  ·  " + h.Sahip?.AdSoyad))
+                    .ToList();
+                lkpVeteriner.Properties.DataSource = veterinerler.Veri.OrderBy(v => v.Ad)
+                    .Select(v => new SecimOgesi(v.Id, v.KisaTanim()))
+                    .ToList();
+
+                _ilaclar = ilaclar.Veri.ToDictionary(i => i.Id);
+                lkpIlac.Properties.DataSource = ilaclar.Veri
+                    .Select(i => new SecimOgesi(i.Id, i.Ad + "  ·  stok " + i.StokMiktari + " " +
+                                                      ReceteSatiri.BirimMetni(i.Birim) + "  ·  " + i.BirimFiyat.ToString("N2") + " ₺"))
+                    .ToList();
+            }
+            return true;
+        }
+
+        private void RandevudanDoldur()
+        {
+            using (var context = new KlinikDbContext())
+            {
+                var sonuc = ServisFabrikasi.RandevuServisi(context).Getir(_randevuId);
+                if (!sonuc.Basarili)
+                {
+                    Mesaj.Hata(this, sonuc.Mesaj);
+                    return;
+                }
+
+                Randevu randevu = sonuc.Veri;
+                lkpHayvan.EditValue = randevu.HayvanId;
+                lkpVeteriner.EditValue = randevu.VeterinerId;
+                memoSikayet.Text = randevu.Neden;
+                lkpHayvan.Enabled = false; // randevudaki hasta değiştirilemez
+                lblTarih.Text += "   ·   Randevu: " + randevu.BaslangicZamani.ToString("dd.MM.yyyy HH:mm");
+            }
+        }
+
+        private void MuayeneyiYukle()
+        {
+            Muayene muayene;
+            using (var context = new KlinikDbContext())
+            {
+                var sonuc = ServisFabrikasi.MuayeneServisi(context).DetayliGetir(_muayeneId);
+                if (!sonuc.Basarili)
+                {
+                    Mesaj.Hata(this, sonuc.Mesaj);
+                    BeginInvoke(new Action(Close));
+                    return;
+                }
+                muayene = sonuc.Veri;
+            }
+
+            Text = "Muayene — " + muayene.Hayvan?.Ad + " (" + muayene.Tarih.ToString("dd.MM.yyyy") + ")";
+            lblTarih.Text = "Tarih: " + muayene.Tarih.ToString("dd.MM.yyyy HH:mm");
+            lkpHayvan.EditValue = muayene.HayvanId;
+            lkpVeteriner.EditValue = muayene.VeterinerId;
+            memoSikayet.Text = muayene.Sikayet;
+            memoBulgular.Text = muayene.Bulgular;
+            txtTani.Text = muayene.Tani;
+            memoTedavi.Text = muayene.Tedavi;
+            spnUcret.Value = muayene.Ucret;
+
+            foreach (ReceteKalemi kalem in muayene.ReceteKalemleri)
+            {
+                _recete.Add(new ReceteSatiri(kalem.IlacId, kalem.Ilac?.Ad, kalem.Ilac?.Birim ?? default,
+                                             kalem.Miktar, kalem.Doz, kalem.BirimFiyat));
+            }
+
+            // Kayıtlı muayenede hasta, veteriner ve reçete değiştirilemez.
+            lkpHayvan.Enabled = false;
+            lkpVeteriner.Enabled = false;
+            pnlIlacEkle.Enabled = false;
+            btnIlacCikar.Enabled = false;
+            grpRecete.Text = "Reçete (kaydedildi, değiştirilemez)";
+        }
+
+        // ---------- Reçete ----------
+
+        private void btnIlacEkle_Click(object sender, EventArgs e)
+        {
+            int ilacId = lkpIlac.EditValue == null || lkpIlac.EditValue == DBNull.Value ? 0 : Convert.ToInt32(lkpIlac.EditValue);
+            if (!_ilaclar.TryGetValue(ilacId, out Ilac ilac))
+            {
+                Mesaj.Hata(this, "Önce listeden bir ilaç seçin.");
+                return;
+            }
+
+            int miktar = Convert.ToInt32(spnMiktar.Value);
+            int receteteki = _recete.Where(r => r.IlacId == ilacId).Sum(r => r.Miktar);
+            if (miktar + receteteki > ilac.StokMiktari)
+            {
+                Mesaj.Hata(this, ilac.Ad + " için yeterli stok yok. Stokta " + ilac.StokMiktari + " " +
+                                 ReceteSatiri.BirimMetni(ilac.Birim) + " var" +
+                                 (receteteki > 0 ? ", reçetede zaten " + receteteki + " yazılı." : "."));
+                return;
+            }
+
+            string doz = string.IsNullOrWhiteSpace(txtDoz.Text) ? null : txtDoz.Text.Trim();
+            _recete.Add(new ReceteSatiri(ilac.Id, ilac.Ad, ilac.Birim, miktar, doz, ilac.BirimFiyat));
+            ReceteyiGoster();
+
+            lkpIlac.EditValue = null;
+            spnMiktar.EditValue = 1;
+            txtDoz.Text = string.Empty;
+        }
+
+        private void btnIlacCikar_Click(object sender, EventArgs e)
+        {
+            if (gridViewRecete.GetFocusedRow() is ReceteSatiri satir)
+            {
+                _recete.Remove(satir);
+                ReceteyiGoster();
+            }
+        }
+
+        private void ReceteyiGoster()
+        {
+            gridRecete.DataSource = null;
+            gridRecete.DataSource = _recete.ToList();
+            gridViewRecete.BestFitColumns();
+            ToplamiGuncelle();
+        }
+
+        private void spnUcret_EditValueChanged(object sender, EventArgs e)
+        {
+            ToplamiGuncelle();
+        }
+
+        private void ToplamiGuncelle()
+        {
+            decimal ilacToplami = _recete.Sum(r => r.Tutar);
+            decimal ucret = spnUcret.EditValue == null ? 0 : spnUcret.Value;
+            lblToplam.Text = "Muayene " + ucret.ToString("N2") + " ₺  +  İlaçlar " + ilacToplami.ToString("N2") +
+                             " ₺  =  Toplam " + (ucret + ilacToplami).ToString("N2") + " ₺";
+        }
+
+        // ---------- Kaydet ----------
+
+        private void btnKaydet_Click(object sender, EventArgs e)
+        {
+            Muayene muayene;
+            try
+            {
+                muayene = new Muayene
+                {
+                    Id = _muayeneId,
+                    HayvanId = SeciliId(lkpHayvan),
+                    VeterinerId = SeciliId(lkpVeteriner),
+                    RandevuId = _randevuId == 0 ? (int?)null : _randevuId,
+                    Tarih = DateTime.Now,
+                    Sikayet = BosIseNull(memoSikayet.Text),
+                    Bulgular = BosIseNull(memoBulgular.Text),
+                    Tani = BosIseNull(txtTani.Text),
+                    Tedavi = BosIseNull(memoTedavi.Text),
+                    Ucret = spnUcret.EditValue == null ? 0 : spnUcret.Value,
+                    ReceteKalemleri = _recete.Select(r => new ReceteKalemi { IlacId = r.IlacId, Miktar = r.Miktar, Doz = r.Doz }).ToList()
+                };
+            }
+            catch (ArgumentException ex)
+            {
+                Mesaj.Hata(this, ex.Message.Split(" (Parameter")[0]);
+                return;
+            }
+
+            using (var context = new KlinikDbContext())
+            {
+                var servis = ServisFabrikasi.MuayeneServisi(context);
+                var sonuc = YeniMi ? servis.ReceteIleKaydet(muayene) : servis.BilgileriGuncelle(muayene);
+                Mesaj.Sonuc(this, sonuc);
+                if (!sonuc.Basarili)
+                {
+                    return;
+                }
+            }
+
+            DialogResult = DialogResult.OK;
+            Close();
+        }
+
+        private static int SeciliId(LookUpEdit liste)
+        {
+            return liste.EditValue == null || liste.EditValue == DBNull.Value ? 0 : Convert.ToInt32(liste.EditValue);
+        }
+
+        private static string BosIseNull(string metin)
+        {
+            return string.IsNullOrWhiteSpace(metin) ? null : metin.Trim();
+        }
+    }
+}

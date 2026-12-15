@@ -40,6 +40,14 @@ namespace VeterinerKlinigi.UI.Yardimcilar
                                       new EfRepository<Veteriner>(context));
         }
 
+        /// <summary>Tüm repository'ler aynı context'i paylaşır: stok düşüşü ve muayene tek transaction'da kaydedilir.</summary>
+        public static MuayeneServisi MuayeneServisi(KlinikDbContext context)
+        {
+            return new MuayeneServisi(new EfMuayeneRepository(context), new EfHayvanRepository(context),
+                                      new EfRepository<Veteriner>(context), new EfIlacRepository(context),
+                                      new EfRandevuRepository(context));
+        }
+
         public static HayvanServisi HayvanServisi(KlinikDbContext context)
         {
             return new HayvanServisi(

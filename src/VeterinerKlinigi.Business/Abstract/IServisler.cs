@@ -58,4 +58,20 @@ namespace VeterinerKlinigi.Business.Abstract
         /// <summary>Randevunun durumunu değiştirir (Geldi, Tamamlandı, İptal...).</summary>
         IslemSonucu DurumDegistir(int randevuId, RandevuDurumu yeniDurum);
     }
+
+    public interface IMuayeneServisi : IServis<Muayene>
+    {
+        /// <summary>Muayeneyi reçetesiyle kaydeder; ilaçlar stoktan düşer, randevu tamamlanır.</summary>
+        IslemSonucu ReceteIleKaydet(Muayene muayene);
+
+        /// <summary>Kaydedilmiş muayenenin metin alanlarını ve ücretini günceller (reçete değişmez).</summary>
+        IslemSonucu BilgileriGuncelle(Muayene degisiklikler);
+
+        IslemSonucu<List<Muayene>> DetayliListele(DateTime baslangic, DateTime bitis);
+
+        IslemSonucu<Muayene> DetayliGetir(int muayeneId);
+
+        /// <summary>Reçeteye eklenebilecek ilaçlar: stokta olan ve son kullanma tarihi geçmemiş.</summary>
+        IslemSonucu<List<Ilac>> KullanilabilirIlaclar();
+    }
 }

@@ -37,6 +37,22 @@ namespace VeterinerKlinigi.DataAccess.Abstract
         bool CakismaVarMi(Randevu randevu);
     }
 
+    public interface IMuayeneRepository : IRepository<Muayene>
+    {
+        /// <summary>
+        /// Muayeneyi reçete kalemleriyle birlikte ekler. Aynı DbContext'te izlenen diğer değişiklikler
+        /// (ilaç stoklarının düşmesi, randevunun "tamamlandı" olması) da aynı transaction'da kaydedilir:
+        /// ya hepsi kaydedilir ya hiçbiri.
+        /// </summary>
+        void ReceteIleEkle(Muayene muayene);
+
+        /// <summary>[baslangic, bitis) aralığındaki muayeneler (hasta, sahip, veteriner, reçete ile).</summary>
+        List<Muayene> DetayliListele(DateTime baslangic, DateTime bitis);
+
+        /// <summary>Tek muayene, reçetesindeki ilaçlarla birlikte.</summary>
+        Muayene DetayliGetir(int muayeneId);
+    }
+
     public interface IIlacRepository : IRepository<Ilac>
     {
         /// <summary>Stoğu kritik seviyede veya altında olan ilaçlar.</summary>

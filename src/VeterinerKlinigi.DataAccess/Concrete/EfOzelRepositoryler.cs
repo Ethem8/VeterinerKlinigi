@@ -109,6 +109,48 @@ namespace VeterinerKlinigi.DataAccess.Concrete
         }
     }
 
+    public class EfMuayeneRepository : EfRepository<Muayene>, IMuayeneRepository
+    {
+        public EfMuayeneRepository(KlinikDbContext context) : base(context)
+        {
+        }
+
+        public void ReceteIleEkle(Muayene muayene)
+        {
+            if (muayene == null) throw new ArgumentNullException(nameof(muayene));
+
+            // Açık transaction: muayene, reçete kalemleri, stok düşüşleri ve randevu durumu birlikte.
+            using (var islem = Context.Database.BeginTransaction())
+            {
+                Tablo.Add(muayene);
+                Context.SaveChanges();
+                islem.Commit();
+            }
+        }
+
+        public List<Muayene> DetayliListele(DateTime baslangic, DateTime bitis)
+        {
+            return Tablo.Include(m => m.Hayvan).ThenInclude(h => h.Sahip)
+                        .Include(m => m.Hayvan).ThenInclude(h => h.Tur)
+                        .Include(m => m.Veteriner)
+                        .Include(m => m.ReceteKalemleri)
+                        .Where(m => m.Tarih >= baslangic && m.Tarih < bitis)
+                        .OrderByDescending(m => m.Tarih)
+                        .AsSplitQuery()
+                        .ToList();
+        }
+
+        public Muayene DetayliGetir(int muayeneId)
+        {
+            return Tablo.Include(m => m.Hayvan).ThenInclude(h => h.Sahip)
+                        .Include(m => m.Hayvan).ThenInclude(h => h.Tur)
+                        .Include(m => m.Veteriner)
+                        .Include(m => m.ReceteKalemleri).ThenInclude(k => k.Ilac)
+                        .AsSplitQuery()
+                        .FirstOrDefault(m => m.Id == muayeneId);
+        }
+    }
+
     public class EfIlacRepository : EfRepository<Ilac>, IIlacRepository
     {
         public EfIlacRepository(KlinikDbContext context) : base(context)

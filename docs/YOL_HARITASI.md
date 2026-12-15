@@ -32,8 +32,8 @@ Föyde "projenin tek seferde yüklenmesi değil, süreç içinde gelişmesi bekl
 - [x] 8 Ara · Hayvanlar ekranı: tür/ırk seçimi (`LookUpEdit`), sahip bağlantısı
 - [x] 9 Ara · Hayvan kartı (randevu, muayene ve aşı geçmişi) ve tür/ırk tanımları ekranı *(veteriner tanımları 10 Ara randevu adımına, aşı türleri 13 Ara aşı adımına taşındı)*
 - [x] 15 Ara · Randevu servisi (çakışma kontrolü, çalışma saatleri, durum geçişleri), DevExpress `SchedulerControl` takvimi ve veteriner tanımları *(10 Ara'dan kaydı)*
-- [ ] 16 Ara · Muayene formu: şikayet, bulgu, tanı, tedavi, ücret
-- [ ] 16 Ara · Reçete: muayeneye ilaç ekleme, stoktan otomatik düşme (transaction)
+- [x] 15 Ara · Muayene formu: şikayet, bulgu, tanı, tedavi, ücret
+- [x] 15 Ara · Reçete: muayeneye ilaç ekleme, stoktan otomatik düşme (transaction)
 - [ ] 17 Ara · Aşı kaydı, sonraki aşı tarihi, yaklaşan/geciken aşılar listesi
 
 ## 3. Hafta · 14 – 18 Aralık: Stok, yapay zeka ve raporlar

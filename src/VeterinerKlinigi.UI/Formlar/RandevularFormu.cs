@@ -270,6 +270,32 @@ namespace VeterinerKlinigi.UI.Formlar
             DurumDegistir(RandevuDurumu.IptalEdildi);
         }
 
+        /// <summary>Seçili randevu için muayene penceresini açar; kaydedilince randevu "Tamamlandı" olur.</summary>
+        private void btnMuayene_Click(object sender, EventArgs e)
+        {
+            if (takvim.SelectedAppointments.Count == 0)
+            {
+                Mesaj.Hata(this, "Önce takvimde muayenesi yapılacak randevuyu seçin.");
+                return;
+            }
+
+            Appointment secili = takvim.SelectedAppointments[0];
+            object durum = secili.CustomFields["Durum"];
+            if (durum != null && (RandevuDurumu)Convert.ToInt32(durum) == RandevuDurumu.Tamamlandi)
+            {
+                Mesaj.Hata(this, "Bu randevunun muayenesi zaten yapılmış. Muayeneler ekranından açabilirsiniz.");
+                return;
+            }
+
+            using (var form = new MuayeneFormu(randevuId: RandevuIdsi(secili)))
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    RandevulariYukle(takvim.Start);
+                }
+            }
+        }
+
         private void DurumDegistir(RandevuDurumu yeniDurum)
         {
             if (takvim.SelectedAppointments.Count == 0)

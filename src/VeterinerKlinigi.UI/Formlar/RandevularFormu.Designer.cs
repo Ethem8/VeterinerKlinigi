@@ -29,6 +29,7 @@ namespace VeterinerKlinigi.UI.Formlar
             btnTamamlandi = new DevExpress.XtraEditors.SimpleButton();
             btnGelmedi = new DevExpress.XtraEditors.SimpleButton();
             btnIptal = new DevExpress.XtraEditors.SimpleButton();
+            btnMuayene = new DevExpress.XtraEditors.SimpleButton();
             lblOzet = new DevExpress.XtraEditors.LabelControl();
             lblRenkler = new DevExpress.XtraEditors.LabelControl();
             ((System.ComponentModel.ISupportInitialize)takvim).BeginInit();
@@ -58,11 +59,12 @@ namespace VeterinerKlinigi.UI.Formlar
             pnlUst.Controls.Add(btnTamamlandi);
             pnlUst.Controls.Add(btnGelmedi);
             pnlUst.Controls.Add(btnIptal);
+            pnlUst.Controls.Add(btnMuayene);
             pnlUst.Controls.Add(lblOzet);
             pnlUst.Controls.Add(lblRenkler);
             pnlUst.Dock = System.Windows.Forms.DockStyle.Top;
             pnlUst.Name = "pnlUst";
-            pnlUst.Size = new System.Drawing.Size(1100, 76);
+            pnlUst.Size = new System.Drawing.Size(1200, 76);
             //
             // dtGun
             //
@@ -126,11 +128,21 @@ namespace VeterinerKlinigi.UI.Formlar
             btnIptal.Text = "İptal Et";
             btnIptal.Click += btnIptal_Click;
             //
+            // btnMuayene
+            //
+            btnMuayene.Appearance.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            btnMuayene.Appearance.Options.UseFont = true;
+            btnMuayene.Location = new System.Drawing.Point(850, 10);
+            btnMuayene.Name = "btnMuayene";
+            btnMuayene.Size = new System.Drawing.Size(120, 30);
+            btnMuayene.Text = "Muayene Başlat";
+            btnMuayene.Click += btnMuayene_Click;
+            //
             // lblOzet
             //
             lblOzet.Appearance.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             lblOzet.Appearance.Options.UseFont = true;
-            lblOzet.Location = new System.Drawing.Point(856, 17);
+            lblOzet.Location = new System.Drawing.Point(984, 17);
             lblOzet.Name = "lblOzet";
             lblOzet.Text = "Bugün 0 randevu";
             //
@@ -172,6 +184,7 @@ namespace VeterinerKlinigi.UI.Formlar
         private DevExpress.XtraEditors.SimpleButton btnTamamlandi;
         private DevExpress.XtraEditors.SimpleButton btnGelmedi;
         private DevExpress.XtraEditors.SimpleButton btnIptal;
+        private DevExpress.XtraEditors.SimpleButton btnMuayene;
         private DevExpress.XtraEditors.LabelControl lblOzet;
         private DevExpress.XtraEditors.LabelControl lblRenkler;
     }
