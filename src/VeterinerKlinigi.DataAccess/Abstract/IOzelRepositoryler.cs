@@ -30,6 +30,9 @@ namespace VeterinerKlinigi.DataAccess.Abstract
         /// <summary>Verilen günün randevuları (hayvan, sahip, veteriner bilgisiyle).</summary>
         List<Randevu> GunlukListele(DateTime gun);
 
+        /// <summary>[baslangic, bitis) aralığındaki randevular (takvim ekranı için).</summary>
+        List<Randevu> AralikListele(DateTime baslangic, DateTime bitis);
+
         /// <summary>Veterinerin o saat aralığında başka bir randevusu var mı?</summary>
         bool CakismaVarMi(Randevu randevu);
     }

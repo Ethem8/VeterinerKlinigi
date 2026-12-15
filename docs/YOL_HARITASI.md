@@ -26,21 +26,23 @@ Föyde "projenin tek seferde yüklenmesi değil, süreç içinde gelişmesi bekl
 
 ## 2. Hafta · 7 – 13 Aralık: Ekranlar ve klinik süreçleri
 
+> 10–14 Aralık'ta çalışılmadı; kalan adımlar 15–21 Aralık'a günde iki adım olacak şekilde yeniden dağıtıldı (commit tarihleri gerçek günleri gösterir).
+
 - [x] 8 Ara · Sahipler ekranı: `GridControl` ile listele / ekle / güncelle / sil, `LayoutControl` detay formu ve girdi doğrulama *(7 Ara'dan kaydı)*
 - [x] 8 Ara · Hayvanlar ekranı: tür/ırk seçimi (`LookUpEdit`), sahip bağlantısı
 - [x] 9 Ara · Hayvan kartı (randevu, muayene ve aşı geçmişi) ve tür/ırk tanımları ekranı *(veteriner tanımları 10 Ara randevu adımına, aşı türleri 13 Ara aşı adımına taşındı)*
-- [ ] 10 Ara · Randevu servisi (çakışma kontrolü, durum geçişleri) ve DevExpress `SchedulerControl` takvimi
-- [ ] 11 Ara · Muayene formu: şikayet, bulgu, tanı, tedavi, ücret
-- [ ] 12 Ara · Reçete: muayeneye ilaç ekleme, stoktan otomatik düşme (transaction)
-- [ ] 13 Ara · Aşı kaydı, sonraki aşı tarihi, yaklaşan/geciken aşılar listesi
+- [x] 15 Ara · Randevu servisi (çakışma kontrolü, çalışma saatleri, durum geçişleri), DevExpress `SchedulerControl` takvimi ve veteriner tanımları *(10 Ara'dan kaydı)*
+- [ ] 16 Ara · Muayene formu: şikayet, bulgu, tanı, tedavi, ücret
+- [ ] 16 Ara · Reçete: muayeneye ilaç ekleme, stoktan otomatik düşme (transaction)
+- [ ] 17 Ara · Aşı kaydı, sonraki aşı tarihi, yaklaşan/geciken aşılar listesi
 
 ## 3. Hafta · 14 – 18 Aralık: Stok, yapay zeka ve raporlar
 
-- [ ] 14 Ara · İlaç/stok ekranı, kritik stok ve son kullanma tarihi uyarıları
-- [ ] 15 Ara · `IYapayZekaAsistani` arayüzü, `GeminiAsistani` (Gemini REST API, `HttpClient`), API anahtarının `appsettings.Local.json`'dan okunması
-- [ ] 16 Ara · Muayene asistanı: notları özetleme, hekime ön değerlendirme ve takip önerisi
-- [ ] 17 Ara · Raporlar: günlük randevu listesi, muayene/reçete çıktısı (XtraReports, PDF) ve Excel'e aktarma
-- [ ] 18 Ara · Ana sayfa özet paneli (günün randevuları, kritik stok, geciken aşılar), genel hata yönetimi
+- [ ] 17 Ara · İlaç/stok ekranı, kritik stok ve son kullanma tarihi uyarıları
+- [ ] 18 Ara · `IYapayZekaAsistani` arayüzü, `GeminiAsistani` (Gemini REST API, `HttpClient`), API anahtarının `appsettings.Local.json`'dan okunması
+- [ ] 18 Ara · Muayene asistanı: notları özetleme, hekime ön değerlendirme ve takip önerisi
+- [ ] 19 Ara · Raporlar: günlük randevu listesi, muayene/reçete çıktısı (XtraReports, PDF) ve Excel'e aktarma
+- [ ] 19 Ara · Ana sayfa özet paneli (günün randevuları, kritik stok, geciken aşılar), genel hata yönetimi
 
 ## Teslim · 19 – 21 Aralık
 

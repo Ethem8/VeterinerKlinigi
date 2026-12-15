@@ -1,3 +1,4 @@
+using VeterinerKlinigi.Entities.Enums;
 using VeterinerKlinigi.Business.Sonuclar;
 using VeterinerKlinigi.Entities.Abstract;
 using VeterinerKlinigi.Entities.Concrete;
@@ -43,5 +44,18 @@ namespace VeterinerKlinigi.Business.Abstract
     public interface IIrkServisi : IServis<Irk>
     {
         IslemSonucu<List<Irk>> TurunIrklari(int turId);
+    }
+
+    public interface IVeterinerServisi : IServis<Veteriner>
+    {
+    }
+
+    public interface IRandevuServisi : IServis<Randevu>
+    {
+        /// <summary>Takvimde gösterilecek tarih aralığındaki randevular.</summary>
+        IslemSonucu<List<Randevu>> AralikListele(DateTime baslangic, DateTime bitis);
+
+        /// <summary>Randevunun durumunu değiştirir (Geldi, Tamamlandı, İptal...).</summary>
+        IslemSonucu DurumDegistir(int randevuId, RandevuDurumu yeniDurum);
     }
 }

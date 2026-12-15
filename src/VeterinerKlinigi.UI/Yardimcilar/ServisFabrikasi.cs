@@ -29,6 +29,17 @@ namespace VeterinerKlinigi.UI.Yardimcilar
                                   new EfHayvanRepository(context));
         }
 
+        public static VeterinerServisi VeterinerServisi(KlinikDbContext context)
+        {
+            return new VeterinerServisi(new EfRepository<Veteriner>(context), new EfRandevuRepository(context));
+        }
+
+        public static RandevuServisi RandevuServisi(KlinikDbContext context)
+        {
+            return new RandevuServisi(new EfRandevuRepository(context), new EfHayvanRepository(context),
+                                      new EfRepository<Veteriner>(context));
+        }
+
         public static HayvanServisi HayvanServisi(KlinikDbContext context)
         {
             return new HayvanServisi(

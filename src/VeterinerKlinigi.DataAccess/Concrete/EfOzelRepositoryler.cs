@@ -79,6 +79,16 @@ namespace VeterinerKlinigi.DataAccess.Concrete
                         .ToList();
         }
 
+        public List<Randevu> AralikListele(DateTime baslangic, DateTime bitis)
+        {
+            return Tablo.Include(r => r.Hayvan).ThenInclude(h => h.Sahip)
+                        .Include(r => r.Hayvan).ThenInclude(h => h.Tur)
+                        .Include(r => r.Veteriner)
+                        .Where(r => r.BaslangicZamani >= baslangic && r.BaslangicZamani < bitis)
+                        .OrderBy(r => r.BaslangicZamani)
+                        .ToList();
+        }
+
         public bool CakismaVarMi(Randevu randevu)
         {
             if (randevu == null) throw new ArgumentNullException(nameof(randevu));

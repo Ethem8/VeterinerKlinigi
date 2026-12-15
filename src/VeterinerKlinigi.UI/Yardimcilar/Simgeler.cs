@@ -6,9 +6,12 @@ namespace VeterinerKlinigi.UI.Yardimcilar
     /// <summary>DevExpress'in hazır SVG simge kütüphanesinden simge getirir.</summary>
     public static class Simgeler
     {
-        public const string Sahipler = "svgimages/business objects/bo_customer.svg";
-        public const string Hastalar = "svgimages/business objects/bo_contact.svg";
-        public const string Tanimlar = "svgimages/business objects/bo_category.svg";
+        // Yollar DevExpress.Images kütüphanesindeki adlarla birebir aynı yazılmalı.
+        public const string Sahipler = "SvgImages/Business Objects/BO_Customer.svg";
+        public const string Hastalar = "SvgImages/Business Objects/BO_Contact.svg";
+        public const string Randevular = "SvgImages/Scheduling/Calendar.svg";
+        public const string Veterinerler = "SvgImages/Outlook Inspired/Doctor.svg";
+        public const string Tanimlar = "SvgImages/Business Objects/BO_Category.svg";
 
         /// <summary>Simge bulunamazsa null döner; buton simgesiz görünür ama uygulama çalışmaya devam eder.</summary>
         public static SvgImage Getir(string yol)
