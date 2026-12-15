@@ -22,6 +22,8 @@ namespace VeterinerKlinigi.UI
             btnRandevular.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Randevular);
             btnVeterinerler.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Veterinerler);
             btnMuayeneler.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Muayeneler);
+            btnAsilar.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Asilar);
+            btnStok.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Stok);
             bsiVeritabani.Caption = "Veritabanı: " + KlinikDbContext.VeritabaniYolu;
         }
 
@@ -49,6 +51,16 @@ namespace VeterinerKlinigi.UI
         private void btnMuayeneler_ItemClick(object sender, ItemClickEventArgs e)
         {
             FormuAc<MuayenelerFormu>();
+        }
+
+        private void btnAsilar_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            FormuAc<AsilarFormu>();
+        }
+
+        private void btnStok_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            FormuAc<StokFormu>();
         }
 
         private void btnVeterinerler_ItemClick(object sender, ItemClickEventArgs e)

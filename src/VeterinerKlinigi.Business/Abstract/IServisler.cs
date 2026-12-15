@@ -83,4 +83,25 @@ namespace VeterinerKlinigi.Business.Abstract
         /// <summary>Reçeteye eklenebilecek ilaçlar: stokta olan ve son kullanma tarihi geçmemiş.</summary>
         IslemSonucu<List<Ilac>> KullanilabilirIlaclar();
     }
+
+    public interface IAsiServisi : IServis<Asi>
+    {
+    }
+
+    public interface IAsiKaydiServisi : IServis<AsiKaydi>
+    {
+        IslemSonucu<List<AsiKaydi>> DetayliListele();
+
+        /// <summary>
+        /// Her hasta ve aşı için en son kayıt; sonraki dozu geçmiş veya önümüzdeki
+        /// gün sayısı içinde olanlar (aşı takip listesi).
+        /// </summary>
+        IslemSonucu<List<AsiKaydi>> TakipListesi(int gunSayisi);
+    }
+
+    public interface IIlacServisi : IServis<Ilac>
+    {
+        /// <summary>Depoya gelen ilacı stoğa ekler.</summary>
+        IslemSonucu StokGirisi(int ilacId, int miktar);
+    }
 }

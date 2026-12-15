@@ -12,6 +12,8 @@ namespace VeterinerKlinigi.UI.Yardimcilar
         public const string Randevular = "SvgImages/Scheduling/Calendar.svg";
         public const string Veterinerler = "SvgImages/Outlook Inspired/Doctor.svg";
         public const string Muayeneler = "SvgImages/Business Objects/BO_Note.svg";
+        public const string Asilar = "SvgImages/Scheduling/AppointmentReminder.svg";
+        public const string Stok = "SvgImages/Business Objects/BO_Product.svg";
         public const string Tanimlar = "SvgImages/Business Objects/BO_Category.svg";
 
         /// <summary>Simge bulunamazsa null döner; buton simgesiz görünür ama uygulama çalışmaya devam eder.</summary>

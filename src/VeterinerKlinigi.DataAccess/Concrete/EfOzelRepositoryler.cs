@@ -216,5 +216,15 @@ namespace VeterinerKlinigi.DataAccess.Concrete
                         .OrderBy(k => k.SonrakiTarih)
                         .ToList();
         }
+
+        public List<AsiKaydi> DetayliListele()
+        {
+            return Tablo.Include(k => k.Hayvan).ThenInclude(h => h.Sahip)
+                        .Include(k => k.Hayvan).ThenInclude(h => h.Tur)
+                        .Include(k => k.Asi)
+                        .Include(k => k.Veteriner)
+                        .OrderByDescending(k => k.UygulamaTarihi)
+                        .ToList();
+        }
     }
 }

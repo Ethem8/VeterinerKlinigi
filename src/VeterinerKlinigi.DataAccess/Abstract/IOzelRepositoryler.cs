@@ -72,5 +72,8 @@ namespace VeterinerKlinigi.DataAccess.Abstract
     {
         /// <summary>Önümüzdeki gün sayısı içinde yapılması gereken (veya gecikmiş) aşılar.</summary>
         List<AsiKaydi> YaklasanAsilar(int gunSayisi);
+
+        /// <summary>Tüm aşı kayıtları (hasta, sahip, tür, aşı ve veteriner bilgisiyle).</summary>
+        List<AsiKaydi> DetayliListele();
     }
 }

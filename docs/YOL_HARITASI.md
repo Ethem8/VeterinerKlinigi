@@ -34,11 +34,11 @@ Föyde "projenin tek seferde yüklenmesi değil, süreç içinde gelişmesi bekl
 - [x] 15 Ara · Randevu servisi (çakışma kontrolü, çalışma saatleri, durum geçişleri), DevExpress `SchedulerControl` takvimi ve veteriner tanımları *(10 Ara'dan kaydı)*
 - [x] 15 Ara · Muayene formu: şikayet, bulgu, tanı, tedavi, ücret
 - [x] 15 Ara · Reçete: muayeneye ilaç ekleme, stoktan otomatik düşme (transaction)
-- [ ] 17 Ara · Aşı kaydı, sonraki aşı tarihi, yaklaşan/geciken aşılar listesi
+- [x] 15 Ara · Aşı kaydı, sonraki aşı tarihi, yaklaşan/geciken aşılar listesi
 
 ## 3. Hafta · 14 – 18 Aralık: Stok, yapay zeka ve raporlar
 
-- [ ] 17 Ara · İlaç/stok ekranı, kritik stok ve son kullanma tarihi uyarıları
+- [x] 15 Ara · İlaç/stok ekranı, kritik stok ve son kullanma tarihi uyarıları
 - [ ] 18 Ara · `IYapayZekaAsistani` arayüzü, `GeminiAsistani` (Gemini REST API, `HttpClient`), API anahtarının `appsettings.Local.json`'dan okunması
 - [ ] 18 Ara · Muayene asistanı: notları özetleme, hekime ön değerlendirme ve takip önerisi
 - [ ] 19 Ara · Raporlar: günlük randevu listesi, muayene/reçete çıktısı (XtraReports, PDF) ve Excel'e aktarma
