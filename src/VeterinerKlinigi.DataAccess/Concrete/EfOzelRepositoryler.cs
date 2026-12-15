@@ -140,6 +140,19 @@ namespace VeterinerKlinigi.DataAccess.Concrete
                         .ToList();
         }
 
+        public List<Muayene> SilinenleriListele(DateTime baslangic, DateTime bitis)
+        {
+            return Tablo.IgnoreQueryFilters()
+                        .Include(m => m.Hayvan).ThenInclude(h => h.Sahip)
+                        .Include(m => m.Hayvan).ThenInclude(h => h.Tur)
+                        .Include(m => m.Veteriner)
+                        .Include(m => m.ReceteKalemleri)
+                        .Where(m => !m.AktifMi && m.Tarih >= baslangic && m.Tarih < bitis)
+                        .OrderByDescending(m => m.Tarih)
+                        .AsSplitQuery()
+                        .ToList();
+        }
+
         public Muayene DetayliGetir(int muayeneId)
         {
             return Tablo.Include(m => m.Hayvan).ThenInclude(h => h.Sahip)

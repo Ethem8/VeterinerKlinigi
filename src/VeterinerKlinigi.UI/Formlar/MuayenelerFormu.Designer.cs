@@ -26,6 +26,8 @@ namespace VeterinerKlinigi.UI.Formlar
             btnYeni = new DevExpress.XtraEditors.SimpleButton();
             btnAc = new DevExpress.XtraEditors.SimpleButton();
             btnSil = new DevExpress.XtraEditors.SimpleButton();
+            chkSilinenler = new DevExpress.XtraEditors.CheckEdit();
+            btnGeriAl = new DevExpress.XtraEditors.SimpleButton();
             lblOzet = new DevExpress.XtraEditors.LabelControl();
             ((System.ComponentModel.ISupportInitialize)gridMuayeneler).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridViewMuayeneler).BeginInit();
@@ -58,6 +60,8 @@ namespace VeterinerKlinigi.UI.Formlar
             pnlUst.Controls.Add(btnYeni);
             pnlUst.Controls.Add(btnAc);
             pnlUst.Controls.Add(btnSil);
+            pnlUst.Controls.Add(chkSilinenler);
+            pnlUst.Controls.Add(btnGeriAl);
             pnlUst.Controls.Add(lblOzet);
             pnlUst.Dock = System.Windows.Forms.DockStyle.Top;
             pnlUst.Name = "pnlUst";
@@ -107,11 +111,28 @@ namespace VeterinerKlinigi.UI.Formlar
             btnSil.Text = "Sil";
             btnSil.Click += btnSil_Click;
             //
+            // chkSilinenler
+            //
+            chkSilinenler.Location = new System.Drawing.Point(692, 15);
+            chkSilinenler.Name = "chkSilinenler";
+            chkSilinenler.Properties.Caption = "Silinenleri göster";
+            chkSilinenler.Size = new System.Drawing.Size(130, 20);
+            chkSilinenler.CheckedChanged += chkSilinenler_CheckedChanged;
+            //
+            // btnGeriAl
+            //
+            btnGeriAl.Location = new System.Drawing.Point(826, 10);
+            btnGeriAl.Name = "btnGeriAl";
+            btnGeriAl.Size = new System.Drawing.Size(90, 30);
+            btnGeriAl.Text = "Geri Al";
+            btnGeriAl.Visible = false;
+            btnGeriAl.Click += btnGeriAl_Click;
+            //
             // lblOzet
             //
             lblOzet.Appearance.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
             lblOzet.Appearance.Options.UseFont = true;
-            lblOzet.Location = new System.Drawing.Point(700, 17);
+            lblOzet.Location = new System.Drawing.Point(930, 17);
             lblOzet.Name = "lblOzet";
             lblOzet.Text = "";
             //
@@ -144,6 +165,8 @@ namespace VeterinerKlinigi.UI.Formlar
         private DevExpress.XtraEditors.SimpleButton btnYeni;
         private DevExpress.XtraEditors.SimpleButton btnAc;
         private DevExpress.XtraEditors.SimpleButton btnSil;
+        private DevExpress.XtraEditors.CheckEdit chkSilinenler;
+        private DevExpress.XtraEditors.SimpleButton btnGeriAl;
         private DevExpress.XtraEditors.LabelControl lblOzet;
     }
 }

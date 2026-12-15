@@ -17,6 +17,9 @@ namespace VeterinerKlinigi.Business.Abstract
         IslemSonucu Guncelle(T entity);
 
         IslemSonucu Sil(int id);
+
+        /// <summary>Silinmiş (pasif) kaydı geri alır.</summary>
+        IslemSonucu GeriYukle(int id);
     }
 
     public interface ISahipServisi : IServis<Sahip>
@@ -70,6 +73,8 @@ namespace VeterinerKlinigi.Business.Abstract
         IslemSonucu<List<Muayene>> DetayliListele(DateTime baslangic, DateTime bitis);
 
         IslemSonucu<Muayene> DetayliGetir(int muayeneId);
+
+        IslemSonucu<List<Muayene>> SilinenleriListele(DateTime baslangic, DateTime bitis);
 
         /// <summary>Reçeteye eklenebilecek ilaçlar: stokta olan ve son kullanma tarihi geçmemiş.</summary>
         IslemSonucu<List<Ilac>> KullanilabilirIlaclar();

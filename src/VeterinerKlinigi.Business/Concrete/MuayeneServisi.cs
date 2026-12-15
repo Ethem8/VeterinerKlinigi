@@ -67,6 +67,39 @@ namespace VeterinerKlinigi.Business.Concrete
             return null;
         }
 
+        /// <summary>
+        /// Randevudan açılmış muayene silinirse randevu tekrar "Geldi" olur ve bağ çözülür;
+        /// böylece aynı randevu için yeni (doğru) muayene girilebilir.
+        /// </summary>
+        protected override void SilmeHazirligi(Muayene muayene)
+        {
+            if (muayene.RandevuId.HasValue)
+            {
+                Randevu randevu = _randevuRepository.GetirId(muayene.RandevuId.Value);
+                if (randevu != null && randevu.Durum == RandevuDurumu.Tamamlandi)
+                {
+                    randevu.Durum = RandevuDurumu.Geldi;
+                }
+                muayene.RandevuId = null;
+            }
+        }
+
+        /// <summary>Geri alınan muayenenin tarihi geçmişte olabilir; sadece hasta/veteriner/şikayet kontrol edilir.</summary>
+        protected override string GeriYuklemeKurallari(Muayene muayene)
+        {
+            if (!_hayvanRepository.VarMi(h => h.Id == muayene.HayvanId))
+            {
+                return "Muayenenin hastası silinmiş; önce hastayı geri almalısınız.";
+            }
+            return null;
+        }
+
+        public IslemSonucu<List<Muayene>> SilinenleriListele(DateTime baslangic, DateTime bitis)
+        {
+            return CalistirVeri(() => IslemSonucu<List<Muayene>>.Basari(
+                _muayeneRepository.SilinenleriListele(baslangic, bitis), ""));
+        }
+
         public IslemSonucu ReceteIleKaydet(Muayene muayene)
         {
             return Calistir(() =>

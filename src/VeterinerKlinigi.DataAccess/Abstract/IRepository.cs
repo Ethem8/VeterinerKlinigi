@@ -31,5 +31,8 @@ namespace VeterinerKlinigi.DataAccess.Abstract
         /// muayene ve randevu kayıtları bozulmaz.
         /// </summary>
         void Sil(T entity);
+
+        /// <summary>Silinmiş (pasif) kaydı getirir; yoksa veya silinmemişse null döner.</summary>
+        T SilinmisGetir(int id);
     }
 }

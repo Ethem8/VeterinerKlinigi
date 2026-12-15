@@ -40,7 +40,10 @@ namespace VeterinerKlinigi.UI.Formlar
             List<MuayeneListeSatiri> satirlar;
             using (var context = new KlinikDbContext())
             {
-                var sonuc = ServisFabrikasi.MuayeneServisi(context).DetayliListele(baslangic, bitis);
+                var servis = ServisFabrikasi.MuayeneServisi(context);
+                var sonuc = chkSilinenler.Checked
+                    ? servis.SilinenleriListele(baslangic, bitis)
+                    : servis.DetayliListele(baslangic, bitis);
                 if (!sonuc.Basarili)
                 {
                     Mesaj.Hata(this, "Muayeneler yüklenemedi:\n" + sonuc.Mesaj);
@@ -65,7 +68,9 @@ namespace VeterinerKlinigi.UI.Formlar
                 }
             }
 
-            lblOzet.Text = satirlar.Count + " muayene  ·  Toplam ciro: " + satirlar.Sum(s => s.Toplam).ToString("N2") + " ₺";
+            lblOzet.Text = chkSilinenler.Checked
+                ? satirlar.Count + " silinmiş muayene"
+                : satirlar.Count + " muayene  ·  Toplam ciro: " + satirlar.Sum(s => s.Toplam).ToString("N2") + " ₺";
         }
 
         private void Bicimle(string alan, FormatType tip, string bicim)
@@ -97,7 +102,7 @@ namespace VeterinerKlinigi.UI.Formlar
         private void gridViewMuayeneler_DoubleClick(object sender, EventArgs e)
         {
             var bilgi = gridViewMuayeneler.CalcHitInfo(gridMuayeneler.PointToClient(MousePosition));
-            if (bilgi.InRow)
+            if (bilgi.InRow && !chkSilinenler.Checked)
             {
                 SeciliyiAc();
             }
@@ -118,6 +123,40 @@ namespace VeterinerKlinigi.UI.Formlar
                     Listele(secili.Id);
                 }
             }
+        }
+
+        /// <summary>Silinenler görünümünde sadece "Geri Al" kullanılabilir.</summary>
+        private void chkSilinenler_CheckedChanged(object sender, EventArgs e)
+        {
+            bool silinenler = chkSilinenler.Checked;
+            btnGeriAl.Visible = silinenler;
+            btnYeni.Enabled = !silinenler;
+            btnAc.Enabled = !silinenler;
+            btnSil.Enabled = !silinenler;
+            Listele(0);
+        }
+
+        private void btnGeriAl_Click(object sender, EventArgs e)
+        {
+            if (!(gridViewMuayeneler.GetFocusedRow() is MuayeneListeSatiri secili))
+            {
+                Mesaj.Hata(this, "Önce listeden geri alınacak muayeneyi seçin.");
+                return;
+            }
+
+            using (var context = new KlinikDbContext())
+            {
+                var sonuc = ServisFabrikasi.MuayeneServisi(context).GeriYukle(secili.Id);
+                Mesaj.Sonuc(this, sonuc);
+                if (!sonuc.Basarili)
+                {
+                    return;
+                }
+            }
+
+            // Geri alınan kayıt normal listede seçili gelsin.
+            chkSilinenler.Checked = false;
+            Listele(secili.Id);
         }
 
         private void btnSil_Click(object sender, EventArgs e)

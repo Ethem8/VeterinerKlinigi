@@ -49,6 +49,9 @@ namespace VeterinerKlinigi.DataAccess.Abstract
         /// <summary>[baslangic, bitis) aralığındaki muayeneler (hasta, sahip, veteriner, reçete ile).</summary>
         List<Muayene> DetayliListele(DateTime baslangic, DateTime bitis);
 
+        /// <summary>Silinmiş (pasif) muayeneler, geri almak için.</summary>
+        List<Muayene> SilinenleriListele(DateTime baslangic, DateTime bitis);
+
         /// <summary>Tek muayene, reçetesindeki ilaçlarla birlikte.</summary>
         Muayene DetayliGetir(int muayeneId);
     }

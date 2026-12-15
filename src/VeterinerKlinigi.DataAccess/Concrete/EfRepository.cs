@@ -71,5 +71,11 @@ namespace VeterinerKlinigi.DataAccess.Concrete
             Tablo.Update(entity);
             Context.SaveChanges();
         }
+
+        public T SilinmisGetir(int id)
+        {
+            // Soft delete filtresi (AktifMi) sadece bu sorgu için kapatılır.
+            return Tablo.IgnoreQueryFilters().FirstOrDefault(x => x.Id == id && !x.AktifMi);
+        }
     }
 }

@@ -42,6 +42,20 @@ namespace VeterinerKlinigi.Business.Concrete
             return null;
         }
 
+        /// <summary>
+        /// Silmeden hemen önce bağlı kayıtları düzenlemek için (ör. muayene silinince randevuyu geri açmak).
+        /// Değişiklikler aynı kayıt işleminde veritabanına yazılır.
+        /// </summary>
+        protected virtual void SilmeHazirligi(T entity)
+        {
+        }
+
+        /// <summary>Geri yüklenen kayıt, yeni eklenen kayıtla aynı kurallardan geçer (ör. telefon tekrarı).</summary>
+        protected virtual string GeriYuklemeKurallari(T entity)
+        {
+            return EklemeKurallari(entity);
+        }
+
         // ---------- Ortak işlemler ----------
 
         public virtual IslemSonucu<List<T>> Listele()
@@ -98,8 +112,26 @@ namespace VeterinerKlinigi.Business.Concrete
                 string hata = SilmeKurallari(entity);
                 if (hata != null) return IslemSonucu.Hata(hata);
 
+                SilmeHazirligi(entity);
                 Repository.Sil(entity);
-                return IslemSonucu.Basari(KayitAdi + " silindi.");
+                return IslemSonucu.Basari(KayitAdi + " silindi. (Gerekirse silinenler listesinden geri alınabilir.)");
+            });
+        }
+
+        /// <summary>Silinmiş (pasif) kaydı tekrar aktif yapar.</summary>
+        public IslemSonucu GeriYukle(int id)
+        {
+            return Calistir(() =>
+            {
+                T entity = Repository.SilinmisGetir(id);
+                if (entity == null) return IslemSonucu.Hata("Geri alınacak silinmiş " + KayitAdi.ToLower() + " bulunamadı.");
+
+                string hata = GeriYuklemeKurallari(entity);
+                if (hata != null) return IslemSonucu.Hata(hata);
+
+                entity.AktifMi = true;
+                Repository.Guncelle(entity);
+                return IslemSonucu.Basari(KayitAdi + " geri alındı.");
             });
         }
 
