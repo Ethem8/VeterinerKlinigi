@@ -23,6 +23,12 @@ namespace VeterinerKlinigi.UI.Formlar
         private Dictionary<int, Ilac> _ilaclar = new Dictionary<int, Ilac>();
         private readonly List<ReceteSatiri> _recete = new List<ReceteSatiri>();
 
+        /// <summary>Kayıtlı muayenenin ilk reçetesindeki miktarlar (düzeltmede stoğa iade edilecek).</summary>
+        private readonly Dictionary<int, int> _eskiMiktarlar = new Dictionary<int, int>();
+
+        /// <summary>Kayıtlı muayenede "Reçeteyi Düzelt"e basıldı mı?</summary>
+        private bool _receteDuzenleniyor;
+
         /// <param name="muayeneId">0 değilse kayıtlı muayene açılır.</param>
         /// <param name="randevuId">Randevudan başlatılan yeni muayene (hasta ve veteriner dolu gelir).</param>
         /// <param name="hayvanId">Belirli bir hasta için yeni muayene.</param>
@@ -209,14 +215,16 @@ namespace VeterinerKlinigi.UI.Formlar
             {
                 _recete.Add(new ReceteSatiri(kalem.IlacId, kalem.Ilac?.Ad, kalem.Ilac?.Birim ?? default,
                                              kalem.Miktar, kalem.Doz, kalem.BirimFiyat));
+                _eskiMiktarlar[kalem.IlacId] = (_eskiMiktarlar.TryGetValue(kalem.IlacId, out int m) ? m : 0) + kalem.Miktar;
             }
 
-            // Kayıtlı muayenede hasta, veteriner ve reçete değiştirilemez.
+            // Hasta değiştirilemez (yanlış hastaysa reçete kaldırılıp muayene silinir, doğru hastaya girilir).
+            // Veteriner değiştirilebilir. Reçete ancak "Reçeteyi Düzelt" ile değişir (stok iadesiyle).
             lkpHayvan.Enabled = false;
-            lkpVeteriner.Enabled = false;
             pnlIlacEkle.Enabled = false;
             btnIlacCikar.Enabled = false;
-            grpRecete.Text = "Reçete (kaydedildi, değiştirilemez)";
+            btnReceteDuzelt.Visible = true;
+            grpRecete.Text = "Reçete (kaydedildi)";
         }
 
         // ---------- Reçete ----------
@@ -232,9 +240,11 @@ namespace VeterinerKlinigi.UI.Formlar
 
             int miktar = Convert.ToInt32(spnMiktar.Value);
             int receteteki = _recete.Where(r => r.IlacId == ilacId).Sum(r => r.Miktar);
-            if (miktar + receteteki > ilac.StokMiktari)
+            // Düzeltmede eski reçetedeki miktar stoğa iade edileceği için kullanılabilir sayılır.
+            int kullanilabilir = ilac.StokMiktari + (_eskiMiktarlar.TryGetValue(ilacId, out int iade) ? iade : 0);
+            if (miktar + receteteki > kullanilabilir)
             {
-                Mesaj.Hata(this, ilac.Ad + " için yeterli stok yok. Stokta " + ilac.StokMiktari + " " +
+                Mesaj.Hata(this, ilac.Ad + " için yeterli stok yok. Kullanılabilir: " + kullanilabilir + " " +
                                  ReceteSatiri.BirimMetni(ilac.Birim) + " var" +
                                  (receteteki > 0 ? ", reçetede zaten " + receteteki + " yazılı." : "."));
                 return;
@@ -256,6 +266,16 @@ namespace VeterinerKlinigi.UI.Formlar
                 _recete.Remove(satir);
                 ReceteyiGoster();
             }
+        }
+
+        /// <summary>Kayıtlı muayenenin reçetesini düzenlemeye açar.</summary>
+        private void btnReceteDuzelt_Click(object sender, EventArgs e)
+        {
+            _receteDuzenleniyor = true;
+            pnlIlacEkle.Enabled = true;
+            btnIlacCikar.Enabled = true;
+            btnReceteDuzelt.Visible = false;
+            grpRecete.Text = "Reçete düzeltiliyor: kaydedince eski ilaçlar stoğa iade edilir, yeniler düşülür";
         }
 
         private void ReceteyiGoster()
@@ -307,10 +327,18 @@ namespace VeterinerKlinigi.UI.Formlar
                 return;
             }
 
+            if (!YeniMi && _receteDuzenleniyor && _recete.Count == 0 && _eskiMiktarlar.Count > 0 &&
+                !Mesaj.Onay(this, "Reçete tamamen kaldırılacak ve ilaçlar stoğa iade edilecek. Devam edilsin mi?"))
+            {
+                return;
+            }
+
             using (var context = new KlinikDbContext())
             {
                 var servis = ServisFabrikasi.MuayeneServisi(context);
-                var sonuc = YeniMi ? servis.ReceteIleKaydet(muayene) : servis.BilgileriGuncelle(muayene);
+                var sonuc = YeniMi
+                    ? servis.ReceteIleKaydet(muayene)
+                    : servis.BilgileriGuncelle(muayene, _receteDuzenleniyor ? muayene.ReceteKalemleri : null);
                 Mesaj.Sonuc(this, sonuc);
                 if (!sonuc.Basarili)
                 {

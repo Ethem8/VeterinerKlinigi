@@ -140,6 +140,27 @@ namespace VeterinerKlinigi.DataAccess.Concrete
                         .ToList();
         }
 
+        public void ReceteyiDegistir(Muayene muayene, List<ReceteKalemi> yeniKalemler)
+        {
+            if (muayene == null) throw new ArgumentNullException(nameof(muayene));
+
+            using (var islem = Context.Database.BeginTransaction())
+            {
+                List<ReceteKalemi> eskiKalemler = muayene.ReceteKalemleri.ToList();
+                Context.Set<ReceteKalemi>().RemoveRange(eskiKalemler); // reçete kalemi gerçekten silinir
+                muayene.ReceteKalemleri.Clear();
+
+                foreach (ReceteKalemi kalem in yeniKalemler)
+                {
+                    kalem.MuayeneId = muayene.Id;
+                    Context.Set<ReceteKalemi>().Add(kalem);
+                }
+
+                Context.SaveChanges();
+                islem.Commit();
+            }
+        }
+
         public List<Muayene> SilinenleriListele(DateTime baslangic, DateTime bitis)
         {
             return Tablo.IgnoreQueryFilters()

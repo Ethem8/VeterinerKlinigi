@@ -49,6 +49,12 @@ namespace VeterinerKlinigi.DataAccess.Abstract
         /// <summary>[baslangic, bitis) aralığındaki muayeneler (hasta, sahip, veteriner, reçete ile).</summary>
         List<Muayene> DetayliListele(DateTime baslangic, DateTime bitis);
 
+        /// <summary>
+        /// Muayenenin reçetesini yenisiyle değiştirir. Eski kalemler silinir, yeniler eklenir;
+        /// izlenen stok değişiklikleri ve muayene bilgileri aynı transaction'da kaydedilir.
+        /// </summary>
+        void ReceteyiDegistir(Muayene muayene, List<ReceteKalemi> yeniKalemler);
+
         /// <summary>Silinmiş (pasif) muayeneler, geri almak için.</summary>
         List<Muayene> SilinenleriListele(DateTime baslangic, DateTime bitis);
 

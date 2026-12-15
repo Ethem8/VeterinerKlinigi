@@ -62,7 +62,8 @@ namespace VeterinerKlinigi.Business.Concrete
         {
             if (_muayeneRepository.DetayliGetir(muayene.Id)?.ReceteKalemleri.Any() == true)
             {
-                return "Reçete yazılmış muayene silinemez (ilaçlar stoktan düşüldü).";
+                return "Reçete yazılmış muayene silinemez. Önce muayeneyi açıp \"Reçeteyi Düzelt\" ile reçeteyi kaldırın " +
+                       "(ilaçlar stoğa iade edilir), sonra silebilirsiniz.";
             }
             return null;
         }
@@ -181,29 +182,114 @@ namespace VeterinerKlinigi.Business.Concrete
             });
         }
 
-        public IslemSonucu BilgileriGuncelle(Muayene degisiklikler)
+        public IslemSonucu BilgileriGuncelle(Muayene degisiklikler, List<ReceteKalemi> yeniRecete = null)
         {
             return Calistir(() =>
             {
-                Muayene muayene = Repository.GetirId(degisiklikler.Id);
-                if (muayene == null)
+                if (degisiklikler == null)
                 {
-                    return IslemSonucu.Hata("Muayene bulunamadı.");
+                    return IslemSonucu.Hata("Muayene bilgisi boş.");
                 }
                 if (string.IsNullOrWhiteSpace(degisiklikler.Sikayet))
                 {
                     return IslemSonucu.Hata("Şikayet (geliş nedeni) boş olamaz.");
                 }
+                if (!_veterinerRepository.VarMi(v => v.Id == degisiklikler.VeterinerId))
+                {
+                    return IslemSonucu.Hata("Muayeneyi yapan veterineri seçin.");
+                }
 
+                // Reçete değişecekse muayene, kalemleri ve ilaçlarıyla birlikte (izlenerek) yüklenir.
+                Muayene muayene = yeniRecete == null
+                    ? Repository.GetirId(degisiklikler.Id)
+                    : _muayeneRepository.DetayliGetir(degisiklikler.Id);
+                if (muayene == null)
+                {
+                    return IslemSonucu.Hata("Muayene bulunamadı.");
+                }
+
+                muayene.VeterinerId = degisiklikler.VeterinerId;
                 muayene.Sikayet = degisiklikler.Sikayet;
                 muayene.Bulgular = degisiklikler.Bulgular;
                 muayene.Tani = degisiklikler.Tani;
                 muayene.Tedavi = degisiklikler.Tedavi;
                 muayene.Ucret = degisiklikler.Ucret;
-                muayene.YapayZekaOzeti = degisiklikler.YapayZekaOzeti;
-                Repository.Guncelle(muayene);
-                return IslemSonucu.Basari("Muayene güncellendi.");
+                if (degisiklikler.YapayZekaOzeti != null)
+                {
+                    muayene.YapayZekaOzeti = degisiklikler.YapayZekaOzeti;
+                }
+
+                if (yeniRecete == null)
+                {
+                    Repository.Guncelle(muayene);
+                    return IslemSonucu.Basari("Muayene güncellendi.");
+                }
+
+                return ReceteyiDegistir(muayene, yeniRecete);
             });
+        }
+
+        /// <summary>
+        /// Eski reçetedeki ilaçları stoğa iade eder, yeni reçeteyi stoktan düşer.
+        /// Hata olursa (yetersiz stok vb.) hiçbir değişiklik kaydedilmez.
+        /// </summary>
+        private IslemSonucu ReceteyiDegistir(Muayene muayene, List<ReceteKalemi> yeniRecete)
+        {
+            // 1) İade: eski reçetedeki miktarlar stoğa geri eklenir; eski fiyatlar hatırlanır.
+            var eskiFiyatlar = new Dictionary<int, decimal>();
+            foreach (ReceteKalemi eski in muayene.ReceteKalemleri)
+            {
+                Ilac ilac = eski.Ilac ?? _ilacRepository.GetirId(eski.IlacId);
+                ilac?.StogaEkle(eski.Miktar);
+                eskiFiyatlar[eski.IlacId] = eski.BirimFiyat;
+            }
+
+            // 2) Yeni reçete: aynı ilaç tek kaleme birleştirilir ve stoktan düşülür.
+            List<ReceteKalemi> kalemler = yeniRecete
+                .GroupBy(k => k.IlacId)
+                .Select(g => new ReceteKalemi
+                {
+                    IlacId = g.Key,
+                    Miktar = g.Sum(k => k.Miktar),
+                    Doz = string.Join(" / ", g.Select(k => k.Doz).Where(d => !string.IsNullOrWhiteSpace(d)))
+                })
+                .ToList();
+
+            var kritikUyarilari = new List<string>();
+            foreach (ReceteKalemi kalem in kalemler)
+            {
+                Ilac ilac = _ilacRepository.GetirId(kalem.IlacId);
+                if (ilac == null)
+                {
+                    return IslemSonucu.Hata("Reçetedeki bir ilaç bulunamadı.");
+                }
+
+                bool eskiRecetedeVardi = eskiFiyatlar.ContainsKey(ilac.Id);
+                if (ilac.SuresiDolmusMu && !eskiRecetedeVardi)
+                {
+                    return IslemSonucu.Hata(ilac.Ad + " ilacının son kullanma tarihi geçmiş; reçeteye eklenemez.");
+                }
+
+                ilac.StoktanDus(kalem.Miktar); // yetersizse InvalidOperationException → mesaj, kayıt yok
+                // Reçetede zaten olan ilacın fiyatı korunur, yeni eklenen ilaç güncel fiyattan yazılır.
+                kalem.BirimFiyat = eskiRecetedeVardi ? eskiFiyatlar[ilac.Id] : ilac.BirimFiyat;
+
+                if (ilac.StokKritikMi)
+                {
+                    kritikUyarilari.Add(ilac.Ad + " (kalan: " + ilac.StokMiktari + ")");
+                }
+            }
+
+            _muayeneRepository.ReceteyiDegistir(muayene, kalemler);
+
+            string mesaj = kalemler.Count == 0
+                ? "Muayene güncellendi. Reçete kaldırıldı, ilaçlar stoğa iade edildi."
+                : "Muayene ve reçete güncellendi. Eski ilaçlar stoğa iade edildi, yeni reçete stoktan düşüldü.";
+            if (kritikUyarilari.Count > 0)
+            {
+                mesaj += "\n\nUyarı, kritik stok seviyesinde olan ilaçlar:\n• " + string.Join("\n• ", kritikUyarilari);
+            }
+            return IslemSonucu.Basari(mesaj);
         }
 
         public IslemSonucu<List<Muayene>> DetayliListele(DateTime baslangic, DateTime bitis)

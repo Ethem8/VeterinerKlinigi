@@ -98,6 +98,16 @@ namespace VeterinerKlinigi.Entities.Concrete
             StokMiktari -= miktar;
         }
 
+        /// <summary>Stoğa geri ekler (ör. iptal edilen reçetedeki ilaçlar iade edilince).</summary>
+        public void StogaEkle(int miktar)
+        {
+            if (miktar <= 0)
+            {
+                throw new ArgumentException("Eklenecek miktar pozitif olmalıdır.", nameof(miktar));
+            }
+            StokMiktari += miktar;
+        }
+
         public override string ToString()
         {
             return Ad;

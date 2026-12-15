@@ -67,8 +67,12 @@ namespace VeterinerKlinigi.Business.Abstract
         /// <summary>Muayeneyi reçetesiyle kaydeder; ilaçlar stoktan düşer, randevu tamamlanır.</summary>
         IslemSonucu ReceteIleKaydet(Muayene muayene);
 
-        /// <summary>Kaydedilmiş muayenenin metin alanlarını ve ücretini günceller (reçete değişmez).</summary>
-        IslemSonucu BilgileriGuncelle(Muayene degisiklikler);
+        /// <summary>
+        /// Kaydedilmiş muayeneyi günceller: metinler, ücret ve veteriner. yeniRecete null değilse
+        /// reçete de değişir: eski ilaçlar stoğa iade edilir, yeniler stoktan düşülür (tek transaction).
+        /// Boş liste verilirse reçete tamamen kaldırılır.
+        /// </summary>
+        IslemSonucu BilgileriGuncelle(Muayene degisiklikler, List<ReceteKalemi> yeniRecete = null);
 
         IslemSonucu<List<Muayene>> DetayliListele(DateTime baslangic, DateTime bitis);
 

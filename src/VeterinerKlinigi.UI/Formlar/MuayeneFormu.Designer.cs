@@ -37,6 +37,7 @@ namespace VeterinerKlinigi.UI.Formlar
             btnIlacEkle = new DevExpress.XtraEditors.SimpleButton();
             pnlReceteAlt = new DevExpress.XtraEditors.PanelControl();
             btnIlacCikar = new DevExpress.XtraEditors.SimpleButton();
+            btnReceteDuzelt = new DevExpress.XtraEditors.SimpleButton();
             lblToplam = new DevExpress.XtraEditors.LabelControl();
             pnlButonlar = new DevExpress.XtraEditors.PanelControl();
             btnKaydet = new DevExpress.XtraEditors.SimpleButton();
@@ -150,6 +151,7 @@ namespace VeterinerKlinigi.UI.Formlar
             //
             pnlReceteAlt.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             pnlReceteAlt.Controls.Add(btnIlacCikar);
+            pnlReceteAlt.Controls.Add(btnReceteDuzelt);
             pnlReceteAlt.Controls.Add(lblToplam);
             pnlReceteAlt.Dock = System.Windows.Forms.DockStyle.Bottom;
             pnlReceteAlt.Name = "pnlReceteAlt";
@@ -162,6 +164,15 @@ namespace VeterinerKlinigi.UI.Formlar
             btnIlacCikar.Size = new System.Drawing.Size(130, 28);
             btnIlacCikar.Text = "Seçili İlacı Çıkar";
             btnIlacCikar.Click += btnIlacCikar_Click;
+            //
+            // btnReceteDuzelt
+            //
+            btnReceteDuzelt.Location = new System.Drawing.Point(146, 6);
+            btnReceteDuzelt.Name = "btnReceteDuzelt";
+            btnReceteDuzelt.Size = new System.Drawing.Size(130, 28);
+            btnReceteDuzelt.Text = "Reçeteyi Düzelt";
+            btnReceteDuzelt.Visible = false;
+            btnReceteDuzelt.Click += btnReceteDuzelt_Click;
             //
             // lblToplam
             //
@@ -251,6 +262,7 @@ namespace VeterinerKlinigi.UI.Formlar
         private DevExpress.XtraEditors.SimpleButton btnIlacEkle;
         private DevExpress.XtraEditors.PanelControl pnlReceteAlt;
         private DevExpress.XtraEditors.SimpleButton btnIlacCikar;
+        private DevExpress.XtraEditors.SimpleButton btnReceteDuzelt;
         private DevExpress.XtraEditors.LabelControl lblToplam;
         private DevExpress.XtraEditors.PanelControl pnlButonlar;
         private DevExpress.XtraEditors.SimpleButton btnKaydet;
