@@ -7,11 +7,11 @@ namespace VeterinerKlinigi.Business.YapayZeka
     /// 1) GEMINI_API_KEY ortam değişkeni
     /// 2) %LocalAppData%\VeterinerKlinigi\appsettings.Local.json
     /// 3) Programın klasöründeki appsettings.Local.json (.gitignore'da)
-    /// Dosya biçimi: { "Gemini": { "ApiKey": "...", "Model": "gemini-flash-latest" } }
+    /// Dosya biçimi: { "Gemini": { "ApiKey": "...", "Model": "gemini-3.5-flash-lite" } }
     /// </summary>
     public class YapayZekaAyarlari
     {
-        public const string VarsayilanModel = "gemini-flash-latest";
+        public const string VarsayilanModel = "gemini-3.5-flash-lite";
         public const string DosyaAdi = "appsettings.Local.json";
         private const string YerTutucu = "BURAYA";
 

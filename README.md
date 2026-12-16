@@ -69,7 +69,7 @@ Tasarım notları:
 - `IYapayZekaAsistani` (arayüz) → `GeminiAsistani` (REST, `HttpClient`, `async/await`, `System.Text.Json`) ve `AnahtarsizAsistan` (Null Object). `YapayZekaFabrikasi` ayara göre birini seçer. Muayeneye özel istemler `MuayeneAsistani` sınıfındadır.
 - İstek sürerken arayüz donmaz. Form kapanırsa istek iptal edilir (`CancellationToken`). Geçersiz anahtar, kota, zaman aşımı ve bağlantı hataları anlaşılır mesajlara çevrilir.
 - **Gizlilik:** sahibin adı ve telefonu gönderilmez, sadece hastanın klinik bilgileri gönderilir.
-- Model ayar dosyasından değiştirilebilir. Varsayılan `gemini-flash-latest`, Google'ın her zaman güncel Flash modelini gösteren adıdır.
+- Model ayar dosyasından değiştirilebilir. Varsayılan `gemini-3.5-flash-lite`: en hızlı Gemini modeli, düşünme seviyesi varsayılan olarak `minimal` olduğu için muayene sırasında birkaç saniyede cevap verir. Daha ayrıntılı ama yavaş değerlendirme için `gemini-3.6-flash` yazılabilir.
 
 ## Kurulum ve çalıştırma
 

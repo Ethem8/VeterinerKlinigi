@@ -16,7 +16,7 @@ namespace VeterinerKlinigi.Business.YapayZeka
         private static readonly HttpClient Istemci = new HttpClient
         {
             BaseAddress = new Uri("https://generativelanguage.googleapis.com/v1beta/"),
-            Timeout = TimeSpan.FromSeconds(60)
+            Timeout = TimeSpan.FromSeconds(90)
         };
 
         private readonly string _apiKey;
@@ -76,7 +76,8 @@ namespace VeterinerKlinigi.Business.YapayZeka
                 }
                 catch (TaskCanceledException)
                 {
-                    return IslemSonucu<string>.Hata("Yapay zeka servisi 60 saniye içinde cevap vermedi. Biraz sonra tekrar deneyin.");
+                    return IslemSonucu<string>.Hata("Yapay zeka servisi 90 saniye içinde cevap vermedi (model: " + _model + ").\n" +
+                        "Tekrar deneyin; sürerse ayar dosyasında daha hızlı bir model seçin (ör. gemini-3.5-flash-lite).");
                 }
                 catch (HttpRequestException)
                 {
