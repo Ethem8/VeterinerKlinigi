@@ -54,41 +54,90 @@ namespace VeterinerKlinigi.Business.YapayZeka
                 contents = new[] { new { role = "user", parts = new[] { new { text = istem } } } }
             });
 
+            // Sunucu kaynaklı geçici hatalarda (500, 502, 503, 504) kısa beklemelerle 2 kez daha denenir.
+            int[] beklemeler = { 0, 1500, 4000 };
+            string sonHata = null;
+            foreach (int bekleme in beklemeler)
+            {
+                if (bekleme > 0)
+                {
+                    try
+                    {
+                        await Task.Delay(bekleme, iptal);
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        return IslemSonucu<string>.Hata("İstek iptal edildi.");
+                    }
+                }
+
+                IstekSonucu sonuc = await GonderAsync(govde, iptal);
+                if (sonuc.Hata != null)
+                {
+                    return IslemSonucu<string>.Hata(sonuc.Hata); // bağlantı / zaman aşımı / iptal: tekrar denenmez
+                }
+                if (sonuc.Durum == HttpStatusCode.OK)
+                {
+                    return CevabiCozumle(sonuc.Json);
+                }
+
+                sonHata = HataMesaji(sonuc.Durum, sonuc.Json);
+                if (!GeciciHataMi(sonuc.Durum))
+                {
+                    break;
+                }
+            }
+            return IslemSonucu<string>.Hata(sonHata);
+        }
+
+        private static bool GeciciHataMi(HttpStatusCode durum)
+        {
+            int kod = (int)durum;
+            return kod == 500 || kod == 502 || kod == 503 || kod == 504;
+        }
+
+        private sealed class IstekSonucu
+        {
+            public HttpStatusCode Durum { get; set; }
+            public string Json { get; set; }
+            public string Hata { get; set; }
+        }
+
+        private async Task<IstekSonucu> GonderAsync(string govde, CancellationToken iptal)
+        {
             using (var istek = new HttpRequestMessage(HttpMethod.Post, "models/" + _model + ":generateContent"))
             {
                 // Anahtar adres satırına değil başlığa yazılır (loglarda görünmesin).
                 istek.Headers.Add("x-goog-api-key", _apiKey);
                 istek.Content = new StringContent(govde, Encoding.UTF8, "application/json");
 
-                string json;
-                HttpStatusCode durum;
                 try
                 {
                     using (HttpResponseMessage cevap = await Istemci.SendAsync(istek, iptal))
                     {
-                        durum = cevap.StatusCode;
-                        json = await cevap.Content.ReadAsStringAsync(iptal);
+                        return new IstekSonucu
+                        {
+                            Durum = cevap.StatusCode,
+                            Json = await cevap.Content.ReadAsStringAsync(iptal)
+                        };
                     }
                 }
                 catch (OperationCanceledException) when (iptal.IsCancellationRequested)
                 {
-                    return IslemSonucu<string>.Hata("İstek iptal edildi.");
+                    return new IstekSonucu { Hata = "İstek iptal edildi." };
                 }
                 catch (TaskCanceledException)
                 {
-                    return IslemSonucu<string>.Hata("Yapay zeka servisi 90 saniye içinde cevap vermedi (model: " + _model + ").\n" +
-                        "Tekrar deneyin; sürerse ayar dosyasında daha hızlı bir model seçin (ör. gemini-3.5-flash-lite).");
+                    return new IstekSonucu
+                    {
+                        Hata = "Yapay zeka servisi 90 saniye içinde cevap vermedi (model: " + _model + ").\n" +
+                               "Tekrar deneyin; sürerse ayar dosyasında başka bir model seçin."
+                    };
                 }
                 catch (HttpRequestException)
                 {
-                    return IslemSonucu<string>.Hata("Yapay zeka servisine ulaşılamadı. İnternet bağlantınızı kontrol edin.");
+                    return new IstekSonucu { Hata = "Yapay zeka servisine ulaşılamadı. İnternet bağlantınızı kontrol edin." };
                 }
-
-                if (durum != HttpStatusCode.OK)
-                {
-                    return IslemSonucu<string>.Hata(HataMesaji(durum, json));
-                }
-                return CevabiCozumle(json);
             }
         }
 
@@ -174,8 +223,12 @@ namespace VeterinerKlinigi.Business.YapayZeka
                 case 429:
                     return "Gemini'nin ücretsiz kullanım sınırı doldu. Bir dakika sonra tekrar deneyin.";
                 case 500:
+                case 502:
                 case 503:
-                    return "Gemini servisi şu an yoğun. Biraz sonra tekrar deneyin.";
+                case 504:
+                    return "Gemini servisi 3 denemede de cevap veremedi (HTTP " + (int)durum + ", model: " + _model + ")." +
+                           (ayrinti.Length > 0 ? "\nServisin mesajı: " + ayrinti : string.Empty) +
+                           "\nBiraz sonra tekrar deneyin veya ayar dosyasında başka bir model seçin.";
                 default:
                     return "Yapay zeka isteği başarısız oldu (HTTP " + (int)durum + ")" +
                            (ayrinti.Length > 0 ? ": " + ayrinti : ".");
