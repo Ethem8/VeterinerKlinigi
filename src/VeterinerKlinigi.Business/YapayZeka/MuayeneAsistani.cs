@@ -85,6 +85,7 @@ namespace VeterinerKlinigi.Business.YapayZeka
             istem.AppendLine("Aşağıdaki veteriner muayene notlarını, hasta dosyasına girilecek kısa ve resmi bir özete dönüştür.");
             istem.AppendLine("Kurallar: Türkçe, en fazla 4 cümle, düz metin (Markdown yok). Sadece verilen bilgileri kullan, yeni bulgu veya tanı ekleme.");
             istem.AppendLine("Sırayla: geliş nedeni, önemli bulgular, tanı (yazılmışsa), uygulanan tedavi/reçete ve varsa kontrol önerisi.");
+            istem.AppendLine("Notlarda olmayan bölümler hakkında hiç cümle yazma; 'tanı belirtilmemiştir', 'bilgi verilmemiştir' gibi ifadeler kullanma.");
             istem.AppendLine();
             HastaBilgileriniEkle(istem, baglam, gecmisDahil: false);
 
