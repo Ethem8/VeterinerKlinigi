@@ -14,7 +14,7 @@ namespace VeterinerKlinigi.UI.Formlar
     /// Takvimin kendi düzenleme pencereleri kapatıldı: randevu ekleme/düzenleme kendi
     /// RandevuDuzenleFormu'muzla yapılır, böylece tüm kurallar RandevuServisi'nden geçer.
     /// </summary>
-    public partial class RandevularFormu : XtraForm
+    public partial class RandevularFormu : TemelForm
     {
         // Takvim, seçili tarihin çevresindeki bu aralıktaki randevuları bellekte tutar.
         private const int GeriGun = 35;

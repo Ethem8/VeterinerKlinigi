@@ -14,7 +14,7 @@ namespace VeterinerKlinigi.UI.Formlar
     /// ve randevudan açıldıysa randevu "Tamamlandı" olur. Kaydedilmiş muayenede sadece metinler ve ücret
     /// düzenlenebilir (reçete stokla bağlantılı olduğu için değiştirilemez).
     /// </summary>
-    public partial class MuayeneFormu : XtraForm
+    public partial class MuayeneFormu : TemelForm
     {
         private readonly int _muayeneId;
         private readonly int _randevuId;

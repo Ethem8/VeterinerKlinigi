@@ -25,6 +25,11 @@ namespace VeterinerKlinigi.UI
             btnAsilar.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Asilar);
             btnStok.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Stok);
             bsiVeritabani.Caption = "Veritabanı: " + KlinikDbContext.VeritabaniYolu;
+            bsiTarih.Caption = DateTime.Today.ToString("d MMMM yyyy, dddd", new System.Globalization.CultureInfo("tr-TR"));
+
+            var asistan = VeterinerKlinigi.Business.YapayZeka.YapayZekaFabrikasi.Olustur();
+            bsiAi.Caption = asistan.HazirMi ? "Yapay zeka: " + asistan.Ad + " hazır" : "Yapay zeka kapalı (API anahtarı yok)";
+            bsiAi.ImageOptions.SvgImage = Simgeler.Getir("SvgImages/Icon Builder/Business_Idea.svg");
         }
 
         private void AnaForm_Load(object sender, EventArgs e)

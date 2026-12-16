@@ -3,7 +3,7 @@ using DevExpress.XtraEditors;
 namespace VeterinerKlinigi.UI.Formlar
 {
     /// <summary>Yapay zekanın ön değerlendirmesini gösteren pencere (salt okunur, kopyalanabilir).</summary>
-    public partial class YapayZekaSonucFormu : XtraForm
+    public partial class YapayZekaSonucFormu : TemelForm
     {
         public YapayZekaSonucFormu(string baslik, string metin, string asistanAdi)
         {

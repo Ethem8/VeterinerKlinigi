@@ -8,7 +8,7 @@ using VeterinerKlinigi.UI.Yardimcilar;
 namespace VeterinerKlinigi.UI.Formlar
 {
     /// <summary>Seçilen tarih aralığındaki muayeneler; yeni muayene, açma ve silme.</summary>
-    public partial class MuayenelerFormu : XtraForm
+    public partial class MuayenelerFormu : TemelForm
     {
         public MuayenelerFormu()
         {

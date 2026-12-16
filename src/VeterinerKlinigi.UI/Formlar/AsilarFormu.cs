@@ -14,7 +14,7 @@ namespace VeterinerKlinigi.UI.Formlar
     /// Aşı ekranı: takip listesi (geciken ve 30 gün içinde yaklaşan aşılar), tüm aşı kayıtları
     /// ve aşı türleri tanımları.
     /// </summary>
-    public partial class AsilarFormu : XtraForm
+    public partial class AsilarFormu : TemelForm
     {
         private const int TakipGunu = 30;
 

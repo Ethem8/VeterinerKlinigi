@@ -22,6 +22,8 @@ namespace VeterinerKlinigi.UI
             btnSahipler = new DevExpress.XtraBars.BarButtonItem();
             btnHastalar = new DevExpress.XtraBars.BarButtonItem();
             bsiVeritabani = new DevExpress.XtraBars.BarStaticItem();
+            bsiTarih = new DevExpress.XtraBars.BarStaticItem();
+            bsiAi = new DevExpress.XtraBars.BarStaticItem();
             btnTanimlar = new DevExpress.XtraBars.BarButtonItem();
             btnRandevular = new DevExpress.XtraBars.BarButtonItem();
             btnMuayeneler = new DevExpress.XtraBars.BarButtonItem();
@@ -40,8 +42,8 @@ namespace VeterinerKlinigi.UI
             //
             // ribbon
             //
-            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { btnSahipler, btnHastalar, bsiVeritabani, btnTanimlar, btnRandevular, btnVeterinerler, btnMuayeneler, btnAsilar, btnStok });
-            ribbon.MaxItemId = 10;
+            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { btnSahipler, btnHastalar, bsiVeritabani, btnTanimlar, btnRandevular, btnVeterinerler, btnMuayeneler, btnAsilar, btnStok, bsiTarih, bsiAi });
+            ribbon.MaxItemId = 12;
             ribbon.Name = "ribbon";
             ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { pageKlinik });
             ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
@@ -112,6 +114,17 @@ namespace VeterinerKlinigi.UI
             btnTanimlar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
             btnTanimlar.ItemClick += btnTanimlar_ItemClick;
             //
+            // bsiTarih
+            //
+            bsiTarih.Id = 10;
+            bsiTarih.Name = "bsiTarih";
+            //
+            // bsiAi
+            //
+            bsiAi.Alignment = DevExpress.XtraBars.BarItemLinkAlignment.Right;
+            bsiAi.Id = 11;
+            bsiAi.Name = "bsiAi";
+            //
             // bsiVeritabani
             //
             bsiVeritabani.Caption = "Veritabanı";
@@ -149,7 +162,9 @@ namespace VeterinerKlinigi.UI
             //
             // statusBar
             //
+            statusBar.ItemLinks.Add(bsiTarih);
             statusBar.ItemLinks.Add(bsiVeritabani);
+            statusBar.ItemLinks.Add(bsiAi);
             statusBar.Name = "statusBar";
             statusBar.Ribbon = ribbon;
             //
@@ -184,6 +199,8 @@ namespace VeterinerKlinigi.UI
         private DevExpress.XtraBars.BarButtonItem btnSahipler;
         private DevExpress.XtraBars.BarButtonItem btnHastalar;
         private DevExpress.XtraBars.BarStaticItem bsiVeritabani;
+        private DevExpress.XtraBars.BarStaticItem bsiTarih;
+        private DevExpress.XtraBars.BarStaticItem bsiAi;
         private DevExpress.XtraBars.Ribbon.RibbonPage pageKlinik;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grpKayitlar;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup grpAyarlar;

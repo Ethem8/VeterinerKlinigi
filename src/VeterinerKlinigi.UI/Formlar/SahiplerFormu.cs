@@ -13,7 +13,7 @@ namespace VeterinerKlinigi.UI.Formlar
     /// Solda liste (GridControl), sağda seçili sahibin bilgileri (LayoutControl).
     /// Kurallar (aynı telefon, hayvanı olan sahip silinemez vb.) SahipServisi'nde kontrol edilir.
     /// </summary>
-    public partial class SahiplerFormu : XtraForm
+    public partial class SahiplerFormu : TemelForm
     {
         /// <summary>Düzenlenen sahibin Id'si; 0 ise yeni kayıt giriliyor.</summary>
         private int _seciliSahipId;

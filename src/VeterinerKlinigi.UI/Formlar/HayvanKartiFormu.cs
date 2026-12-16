@@ -13,7 +13,7 @@ namespace VeterinerKlinigi.UI.Formlar
     /// Bir hastanın kartı: kimlik bilgileri, sahibi ve geçmişi (randevular, muayeneler, aşılar).
     /// Hastalar ekranında satıra çift tıklanınca veya "Hasta Kartı" butonuyla açılır.
     /// </summary>
-    public partial class HayvanKartiFormu : XtraForm
+    public partial class HayvanKartiFormu : TemelForm
     {
         private readonly int _hayvanId;
 

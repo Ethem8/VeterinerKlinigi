@@ -13,7 +13,7 @@ namespace VeterinerKlinigi.UI.Formlar
     /// Tanım verileri: hayvan türleri (solda) ve seçili türün ırkları (sağda).
     /// Kurallar TurServisi ve IrkServisi'nde: aynı ad iki kez olamaz, kullanılan tür/ırk silinemez.
     /// </summary>
-    public partial class TanimlarFormu : XtraForm
+    public partial class TanimlarFormu : TemelForm
     {
         public TanimlarFormu()
         {

@@ -12,7 +12,7 @@ namespace VeterinerKlinigi.UI.Formlar
     /// Klinikteki veteriner hekimlerin listelendiği, eklendiği, güncellendiği ve silindiği ekran.
     /// Veteriner de Sahip gibi soyut Kisi sınıfından türer; ad/telefon/e-posta doğrulaması ortak.
     /// </summary>
-    public partial class VeterinerlerFormu : XtraForm
+    public partial class VeterinerlerFormu : TemelForm
     {
         private int _seciliId;
         private DateTime _seciliOlusturulmaTarihi;

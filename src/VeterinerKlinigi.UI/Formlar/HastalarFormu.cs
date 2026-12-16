@@ -15,7 +15,7 @@ namespace VeterinerKlinigi.UI.Formlar
     /// Sahip, tür ve ırk açılır listelerden (LookUpEdit) seçilir; tür değişince
     /// ırk listesi sadece o türün ırklarını gösterir.
     /// </summary>
-    public partial class HastalarFormu : XtraForm
+    public partial class HastalarFormu : TemelForm
     {
         private int _seciliHayvanId;
         private DateTime _seciliOlusturulmaTarihi;

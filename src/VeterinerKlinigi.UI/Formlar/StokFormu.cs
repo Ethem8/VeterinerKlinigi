@@ -18,7 +18,7 @@ namespace VeterinerKlinigi.UI.Formlar
     /// 30 gün içinde geçecekler sarı görünür. Stok miktarı elle değiştirilmez: reçeteyle düşer,
     /// "Stok Girişi" ile artar (izlenebilirlik için).
     /// </summary>
-    public partial class StokFormu : XtraForm
+    public partial class StokFormu : TemelForm
     {
         private int _seciliId;
         private int _seciliStok;

@@ -14,7 +14,7 @@ namespace VeterinerKlinigi.UI.Formlar
     /// Yeni randevu verme veya var olan randevuyu düzenleme penceresi.
     /// Kurallar (çakışma, çalışma saatleri, geçmiş tarih) RandevuServisi'nde kontrol edilir.
     /// </summary>
-    public partial class RandevuDuzenleFormu : XtraForm
+    public partial class RandevuDuzenleFormu : TemelForm
     {
         private static readonly int[] SureSecenekleri = { 15, 20, 30, 45, 60, 90, 120 };
 

@@ -15,7 +15,9 @@ namespace VeterinerKlinigi.UI
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-            // DevExpress görünümü: tüm formlarda modern Windows 11 tarzı tema.
+            // DevExpress görünümü: tüm formlarda modern Windows 11 tarzı tema ve biraz daha büyük,
+            // okunaklı yazı tipi (kontroller oluşmadan önce ayarlanmalı).
+            DevExpress.XtraEditors.WindowsFormsSettings.DefaultFont = new System.Drawing.Font("Segoe UI", 9.75F);
             UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
 
             if (!VeritabaniniHazirla())

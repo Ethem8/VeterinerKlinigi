@@ -12,7 +12,7 @@ namespace VeterinerKlinigi.UI.Formlar
     /// Yapılan aşıyı kaydeder. Hasta seçilince aşı listesinde sadece o türe uygun aşılar görünür;
     /// sonraki doz tarihi seçime göre önizlenir (kesin hesap AsiKaydiServisi'nde).
     /// </summary>
-    public partial class AsiKaydiFormu : XtraForm
+    public partial class AsiKaydiFormu : TemelForm
     {
         private readonly int _onerilenHayvanId;
         private Dictionary<int, int> _hayvanTurleri = new Dictionary<int, int>();
