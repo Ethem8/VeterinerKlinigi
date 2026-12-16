@@ -56,6 +56,7 @@ namespace VeterinerKlinigi.UI.Modeller
             Tani = muayene.Tani;
             Tedavi = muayene.Tedavi;
             Ucret = muayene.Ucret;
+            YapayZekaOzeti = muayene.YapayZekaOzeti;
         }
 
         [DisplayName("Tarih")]
@@ -75,6 +76,9 @@ namespace VeterinerKlinigi.UI.Modeller
 
         [DisplayName("Ücret (₺)")]
         public decimal Ucret { get; }
+
+        [DisplayName("Yapay Zeka Özeti")]
+        public string YapayZekaOzeti { get; }
     }
 
     /// <summary>Hasta kartındaki "Aşılar" sekmesinde bir satır.</summary>

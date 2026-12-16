@@ -27,6 +27,10 @@ namespace VeterinerKlinigi.UI.Formlar
             txtTani = new DevExpress.XtraEditors.TextEdit();
             memoTedavi = new DevExpress.XtraEditors.MemoEdit();
             spnUcret = new DevExpress.XtraEditors.SpinEdit();
+            memoAiOzet = new DevExpress.XtraEditors.MemoEdit();
+            btnAiDegerlendir = new DevExpress.XtraEditors.SimpleButton();
+            btnAiOzet = new DevExpress.XtraEditors.SimpleButton();
+            lblAi = new DevExpress.XtraEditors.LabelControl();
             grpRecete = new DevExpress.XtraEditors.GroupControl();
             gridRecete = new DevExpress.XtraGrid.GridControl();
             gridViewRecete = new DevExpress.XtraGrid.Views.Grid.GridView();
@@ -82,6 +86,8 @@ namespace VeterinerKlinigi.UI.Formlar
             memoTedavi.Name = "memoTedavi";
             spnUcret.Name = "spnUcret";
             spnUcret.EditValueChanged += spnUcret_EditValueChanged;
+            memoAiOzet.Name = "memoAiOzet";
+            memoAiOzet.Properties.NullValuePrompt = "\"Yapay Zeka: Özetle\" ile doldurulabilir, elle de düzenlenebilir.";
             //
             // grpRecete
             //
@@ -185,11 +191,38 @@ namespace VeterinerKlinigi.UI.Formlar
             // pnlButonlar
             //
             pnlButonlar.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            pnlButonlar.Controls.Add(btnAiDegerlendir);
+            pnlButonlar.Controls.Add(btnAiOzet);
+            pnlButonlar.Controls.Add(lblAi);
             pnlButonlar.Controls.Add(btnKaydet);
             pnlButonlar.Controls.Add(btnVazgec);
             pnlButonlar.Dock = System.Windows.Forms.DockStyle.Bottom;
             pnlButonlar.Name = "pnlButonlar";
             pnlButonlar.Size = new System.Drawing.Size(1000, 50);
+            //
+            // btnAiDegerlendir
+            //
+            btnAiDegerlendir.Location = new System.Drawing.Point(12, 10);
+            btnAiDegerlendir.Name = "btnAiDegerlendir";
+            btnAiDegerlendir.Size = new System.Drawing.Size(200, 30);
+            btnAiDegerlendir.Text = "Yapay Zeka: Ön Değerlendirme";
+            btnAiDegerlendir.Click += btnAiDegerlendir_Click;
+            //
+            // btnAiOzet
+            //
+            btnAiOzet.Location = new System.Drawing.Point(218, 10);
+            btnAiOzet.Name = "btnAiOzet";
+            btnAiOzet.Size = new System.Drawing.Size(150, 30);
+            btnAiOzet.Text = "Yapay Zeka: Özetle";
+            btnAiOzet.Click += btnAiOzet_Click;
+            //
+            // lblAi
+            //
+            lblAi.Appearance.ForeColor = System.Drawing.Color.Gray;
+            lblAi.Appearance.Options.UseForeColor = true;
+            lblAi.Location = new System.Drawing.Point(378, 18);
+            lblAi.Name = "lblAi";
+            lblAi.Text = "";
             //
             // btnKaydet
             //
@@ -224,6 +257,7 @@ namespace VeterinerKlinigi.UI.Formlar
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             Text = "Muayene";
             Load += MuayeneFormu_Load;
+            FormClosing += MuayeneFormu_FormClosing;
             ((System.ComponentModel.ISupportInitialize)layoutDetay).EndInit();
             ((System.ComponentModel.ISupportInitialize)Root).EndInit();
             ((System.ComponentModel.ISupportInitialize)grpRecete).EndInit();
@@ -252,6 +286,10 @@ namespace VeterinerKlinigi.UI.Formlar
         private DevExpress.XtraEditors.TextEdit txtTani;
         private DevExpress.XtraEditors.MemoEdit memoTedavi;
         private DevExpress.XtraEditors.SpinEdit spnUcret;
+        private DevExpress.XtraEditors.MemoEdit memoAiOzet;
+        private DevExpress.XtraEditors.SimpleButton btnAiDegerlendir;
+        private DevExpress.XtraEditors.SimpleButton btnAiOzet;
+        private DevExpress.XtraEditors.LabelControl lblAi;
         private DevExpress.XtraEditors.GroupControl grpRecete;
         private DevExpress.XtraGrid.GridControl gridRecete;
         private DevExpress.XtraGrid.Views.Grid.GridView gridViewRecete;

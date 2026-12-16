@@ -39,8 +39,8 @@ Föyde "projenin tek seferde yüklenmesi değil, süreç içinde gelişmesi bekl
 ## 3. Hafta · 14 – 18 Aralık: Stok, yapay zeka ve raporlar
 
 - [x] 15 Ara · İlaç/stok ekranı, kritik stok ve son kullanma tarihi uyarıları
-- [ ] 18 Ara · `IYapayZekaAsistani` arayüzü, `GeminiAsistani` (Gemini REST API, `HttpClient`), API anahtarının `appsettings.Local.json`'dan okunması
-- [ ] 18 Ara · Muayene asistanı: notları özetleme, hekime ön değerlendirme ve takip önerisi
+- [x] 16 Ara · `IYapayZekaAsistani` arayüzü, `GeminiAsistani` (Gemini REST API, `HttpClient`), API anahtarının `%LocalAppData%\VeterinerKlinigi\appsettings.Local.json`'dan okunması (repo dışında)
+- [x] 16 Ara · Muayene asistanı: notları özetleme, hekime ön değerlendirme ve takip önerisi
 - [ ] 19 Ara · Raporlar: günlük randevu listesi, muayene/reçete çıktısı (XtraReports, PDF) ve Excel'e aktarma
 - [ ] 19 Ara · Ana sayfa özet paneli (günün randevuları, kritik stok, geciken aşılar), genel hata yönetimi
 

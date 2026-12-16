@@ -51,11 +51,25 @@ Bağımlılık yönü: `UI → Business → DataAccess → Entities`. Arayüz ka
 | Soyut sınıf | `BaseEntity` (ortak alanlar), `Kisi` (ortak kişi bilgileri) |
 | Kalıtım | `Sahip : Kisi`, `Veteriner : Kisi`, tüm varlıklar `: BaseEntity` |
 | Çok biçimlilik | `Kisi.KisaTanim()` her alt sınıfta farklı (`override`) |
-| Arayüz | `IEntity`, `IRepository<T>` ve ondan türeyen `ISahipRepository`, `IRandevuRepository`...; ileride `IYapayZekaAsistani` |
+| Arayüz | `IEntity`, `IRepository<T>` ve ondan türeyen `ISahipRepository`, `IRandevuRepository`...; `IServis<T>`; `IYapayZekaAsistani` (Gemini ve anahtarsız asistan aynı arayüzü uygular) |
 | Kapsülleme | Doğrulamalı property'ler (telefon, e-posta, kilo, stok, ücret) |
 | Generic yapılar | `IRepository<T> where T : BaseEntity`, `EfRepository<T>`, `BaseEntityConfiguration<T>` |
 | Koleksiyonlar | `List<Hayvan>`, `List<ReceteKalemi>`... ilişkiler |
 | İstisna yönetimi | Doğrulamada `ArgumentException`, stokta `InvalidOperationException`; arayüzde anlamlı mesajlar |
+
+## Yapay zeka muayene asistanı
+
+Muayene penceresinde iki buton vardır:
+
+- **Yapay Zeka: Ön Değerlendirme**: şikayet, bulgular, hastanın türü, yaşı, kilosu, notları (alerji vb.), son 3 muayenesi ve aşı durumu Gemini'ye gönderilir. Olası tanılar, önerilen tetkikler, dikkat edilecekler, acil durum belirtileri ve takip önerisi ayrı bir pencerede gösterilir.
+- **Yapay Zeka: Özetle**: muayene notlarından hasta dosyası için kısa bir özet üretir. Özet "Yapay Zeka Özeti" alanına yazılır, hekim düzenleyip kaydedebilir. Hasta kartında da görünür.
+
+Tasarım notları:
+
+- `IYapayZekaAsistani` (arayüz) → `GeminiAsistani` (REST, `HttpClient`, `async/await`, `System.Text.Json`) ve `AnahtarsizAsistan` (Null Object). `YapayZekaFabrikasi` ayara göre birini seçer. Muayeneye özel istemler `MuayeneAsistani` sınıfındadır.
+- İstek sürerken arayüz donmaz. Form kapanırsa istek iptal edilir (`CancellationToken`). Geçersiz anahtar, kota, zaman aşımı ve bağlantı hataları anlaşılır mesajlara çevrilir.
+- **Gizlilik:** sahibin adı ve telefonu gönderilmez, sadece hastanın klinik bilgileri gönderilir.
+- Model ayar dosyasından değiştirilebilir. Varsayılan `gemini-flash-latest`, Google'ın her zaman güncel Flash modelini gösteren adıdır.
 
 ## Kurulum ve çalıştırma
 
@@ -63,7 +77,7 @@ Bağımlılık yönü: `UI → Business → DataAccess → Entities`. Arayüz ka
 2. [DevExpress WinForms](https://www.devexpress.com/products/try/) (30 günlük deneme) kurulu olmalı.
 3. `VeterinerKlinigi.slnx` dosyasını Visual Studio 2026 ile açın, `VeterinerKlinigi.UI` projesini başlangıç projesi yapıp **F5**'e basın.
 4. SQLite veritabanı ilk açılışta otomatik oluşturulur ve örnek verilerle doldurulur.
-5. *(Yapay zeka özelliği için)* `src/VeterinerKlinigi.UI/appsettings.Local.json` dosyası oluşturup [Google AI Studio](https://aistudio.google.com/apikey)'dan aldığınız ücretsiz Gemini API anahtarınızı yazın. Bu dosya `.gitignore` ile repodan hariç tutulur.
+5. *(Yapay zeka özelliği için)* [Google AI Studio](https://aistudio.google.com/apikey)'dan ücretsiz bir Gemini API anahtarı alın. `docs/appsettings.Local.ornek.json` dosyasını `%LocalAppData%\VeterinerKlinigi\appsettings.Local.json` olarak kopyalayın ve anahtarı içine yazın. Bu dosya repo klasörünün dışında olduğu için anahtar hiçbir zaman GitHub'a gitmez. Alternatif: `GEMINI_API_KEY` ortam değişkeni. Anahtar yoksa program yine çalışır, sadece yapay zeka butonları "anahtar tanımlı değil" mesajı verir.
 
 ## Ekran görüntüleri
 

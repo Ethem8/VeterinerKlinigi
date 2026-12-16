@@ -1,6 +1,7 @@
 using DevExpress.XtraEditors;
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraLayout;
+using VeterinerKlinigi.Business.YapayZeka;
 using VeterinerKlinigi.DataAccess.Context;
 using VeterinerKlinigi.Entities.Concrete;
 using VeterinerKlinigi.UI.Modeller;
@@ -29,6 +30,10 @@ namespace VeterinerKlinigi.UI.Formlar
         /// <summary>Kayıtlı muayenede "Reçeteyi Düzelt"e basıldı mı?</summary>
         private bool _receteDuzenleniyor;
 
+        /// <summary>Yapay zeka muayene asistanı (anahtar yoksa anlaşılır mesaj veren boş asistan).</summary>
+        private MuayeneAsistani _asistan;
+        private CancellationTokenSource _aiIptal;
+
         /// <param name="muayeneId">0 değilse kayıtlı muayene açılır.</param>
         /// <param name="randevuId">Randevudan başlatılan yeni muayene (hasta ve veteriner dolu gelir).</param>
         /// <param name="hayvanId">Belirli bir hasta için yeni muayene.</param>
@@ -47,6 +52,11 @@ namespace VeterinerKlinigi.UI.Formlar
 
         private void MuayeneFormu_Load(object sender, EventArgs e)
         {
+            _asistan = new MuayeneAsistani(YapayZekaFabrikasi.Olustur());
+            lblAi.Text = _asistan.HazirMi
+                ? "Asistan: " + _asistan.AsistanAdi
+                : "Yapay zeka kapalı (API anahtarı yok)";
+
             EditorleriAyarla();
             DuzeniKur();
             if (!SecimListeleriniYukle())
@@ -120,6 +130,7 @@ namespace VeterinerKlinigi.UI.Formlar
                 Root.AddItem("Tanı", txtTani);
                 Yukseklik(Root.AddItem("Tedavi / Öneri", memoTedavi), 70);
                 Root.AddItem("Muayene Ücreti (₺)", spnUcret);
+                Yukseklik(Root.AddItem("Yapay Zeka Özeti", memoAiOzet), 70);
                 Root.AddItem(new EmptySpaceItem());
             }
             finally
@@ -210,6 +221,7 @@ namespace VeterinerKlinigi.UI.Formlar
             txtTani.Text = muayene.Tani;
             memoTedavi.Text = muayene.Tedavi;
             spnUcret.Value = muayene.Ucret;
+            memoAiOzet.Text = muayene.YapayZekaOzeti;
 
             foreach (ReceteKalemi kalem in muayene.ReceteKalemleri)
             {
@@ -299,6 +311,131 @@ namespace VeterinerKlinigi.UI.Formlar
                              " ₺  =  Toplam " + (ucret + ilacToplami).ToString("N2") + " ₺";
         }
 
+        // ---------- Yapay zeka asistanı ----------
+
+        private async void btnAiDegerlendir_Click(object sender, EventArgs e)
+        {
+            MuayeneBaglami baglam = BaglamOlustur();
+            if (baglam == null)
+            {
+                return;
+            }
+
+            var sonuc = await AsistanaSor(a => a.OnDegerlendirmeAsync(baglam, _aiIptal.Token));
+            if (sonuc == null || IsDisposed)
+            {
+                return;
+            }
+            if (!sonuc.Basarili)
+            {
+                Mesaj.Hata(this, sonuc.Mesaj);
+                return;
+            }
+
+            using (var form = new YapayZekaSonucFormu("Ön Değerlendirme — " + baglam.Hayvan.Ad, sonuc.Veri, _asistan.AsistanAdi))
+            {
+                form.ShowDialog(this);
+            }
+        }
+
+        private async void btnAiOzet_Click(object sender, EventArgs e)
+        {
+            MuayeneBaglami baglam = BaglamOlustur();
+            if (baglam == null)
+            {
+                return;
+            }
+
+            var sonuc = await AsistanaSor(a => a.OzetleAsync(baglam, _aiIptal.Token));
+            if (sonuc == null || IsDisposed)
+            {
+                return;
+            }
+            if (!sonuc.Basarili)
+            {
+                Mesaj.Hata(this, sonuc.Mesaj);
+                return;
+            }
+
+            memoAiOzet.Text = sonuc.Veri; // hekim isterse düzenleyip kaydeder
+        }
+
+        /// <summary>
+        /// Asistanı asenkron çağırır: istek sürerken butonlar kilitlenir, arayüz donmaz.
+        /// Form kapanırsa istek iptal edilir ve null döner.
+        /// </summary>
+        private async Task<VeterinerKlinigi.Business.Sonuclar.IslemSonucu<string>> AsistanaSor(
+            Func<MuayeneAsistani, Task<VeterinerKlinigi.Business.Sonuclar.IslemSonucu<string>>> istek)
+        {
+            string eskiDurum = lblAi.Text;
+            btnAiDegerlendir.Enabled = false;
+            btnAiOzet.Enabled = false;
+            lblAi.Text = "Yapay zeka düşünüyor...";
+            UseWaitCursor = true;
+            _aiIptal = new CancellationTokenSource();
+            try
+            {
+                return await istek(_asistan);
+            }
+            catch (OperationCanceledException)
+            {
+                return null;
+            }
+            finally
+            {
+                _aiIptal.Dispose();
+                _aiIptal = null;
+                if (!IsDisposed)
+                {
+                    UseWaitCursor = false;
+                    btnAiDegerlendir.Enabled = true;
+                    btnAiOzet.Enabled = true;
+                    lblAi.Text = eskiDurum;
+                }
+            }
+        }
+
+        /// <summary>Formdaki bilgiler + hastanın geçmişi (muayeneler, aşılar). Sahip bilgisi gönderilmez.</summary>
+        private MuayeneBaglami BaglamOlustur()
+        {
+            int hayvanId = SeciliId(lkpHayvan);
+            if (hayvanId == 0)
+            {
+                Mesaj.Hata(this, "Önce hastayı seçin.");
+                return null;
+            }
+
+            Hayvan hayvan;
+            using (var context = new KlinikDbContext())
+            {
+                var sonuc = ServisFabrikasi.HayvanServisi(context).GecmisiyleGetir(hayvanId);
+                if (!sonuc.Basarili)
+                {
+                    Mesaj.Hata(this, sonuc.Mesaj);
+                    return null;
+                }
+                hayvan = sonuc.Veri;
+            }
+
+            return new MuayeneBaglami
+            {
+                Hayvan = hayvan,
+                Sikayet = memoSikayet.Text,
+                Bulgular = memoBulgular.Text,
+                Tani = txtTani.Text,
+                Tedavi = memoTedavi.Text,
+                HaricMuayeneId = _muayeneId,
+                ReceteSatirlari = _recete
+                    .Select(r => r.Ilac + " " + r.Miktar + " " + r.Birim + (string.IsNullOrEmpty(r.Doz) ? string.Empty : " (" + r.Doz + ")"))
+                    .ToList()
+            };
+        }
+
+        private void MuayeneFormu_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            _aiIptal?.Cancel();
+        }
+
         // ---------- Kaydet ----------
 
         private void btnKaydet_Click(object sender, EventArgs e)
@@ -318,6 +455,7 @@ namespace VeterinerKlinigi.UI.Formlar
                     Tani = BosIseNull(txtTani.Text),
                     Tedavi = BosIseNull(memoTedavi.Text),
                     Ucret = spnUcret.EditValue == null ? 0 : spnUcret.Value,
+                    YapayZekaOzeti = BosIseNull(memoAiOzet.Text),
                     ReceteKalemleri = _recete.Select(r => new ReceteKalemi { IlacId = r.IlacId, Miktar = r.Miktar, Doz = r.Doz }).ToList()
                 };
             }
