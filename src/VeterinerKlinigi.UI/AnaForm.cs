@@ -16,6 +16,7 @@ namespace VeterinerKlinigi.UI
         {
             InitializeComponent();
 
+            btnAnaSayfa.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.AnaSayfa);
             btnSahipler.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Sahipler);
             btnHastalar.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Hastalar);
             btnTanimlar.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Tanimlar);
@@ -34,8 +35,13 @@ namespace VeterinerKlinigi.UI
 
         private void AnaForm_Load(object sender, EventArgs e)
         {
-            // Uygulama açılınca en sık kullanılan ekran hazır gelsin.
-            FormuAc<HastalarFormu>();
+            // Uygulama açılınca günün özeti (ana sayfa) gelsin.
+            FormuAc<OzetFormu>();
+        }
+
+        private void btnAnaSayfa_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            FormuAc<OzetFormu>();
         }
 
         private void btnSahipler_ItemClick(object sender, ItemClickEventArgs e)

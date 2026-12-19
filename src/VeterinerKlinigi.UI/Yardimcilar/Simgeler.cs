@@ -7,6 +7,7 @@ namespace VeterinerKlinigi.UI.Yardimcilar
     public static class Simgeler
     {
         // Yollar DevExpress.Images kütüphanesindeki adlarla birebir aynı yazılmalı.
+        public const string AnaSayfa = "SvgImages/Icon Builder/Actions_Home.svg";
         public const string Sahipler = "SvgImages/Business Objects/BO_Customer.svg";
         public const string Hastalar = "SvgImages/Business Objects/BO_Contact.svg";
         public const string Randevular = "SvgImages/Scheduling/Calendar.svg";

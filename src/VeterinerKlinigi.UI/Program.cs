@@ -14,6 +14,7 @@ namespace VeterinerKlinigi.UI
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+            VeterinerKlinigi.UI.Yardimcilar.HataYonetimi.Baslat();
 
             // DevExpress görünümü: tüm formlarda modern Windows 11 tarzı tema ve biraz daha büyük,
             // okunaklı yazı tipi (kontroller oluşmadan önce ayarlanmalı).

@@ -19,6 +19,7 @@ namespace VeterinerKlinigi.UI
         {
             components = new System.ComponentModel.Container();
             ribbon = new DevExpress.XtraBars.Ribbon.RibbonControl();
+            btnAnaSayfa = new DevExpress.XtraBars.BarButtonItem();
             btnSahipler = new DevExpress.XtraBars.BarButtonItem();
             btnHastalar = new DevExpress.XtraBars.BarButtonItem();
             bsiVeritabani = new DevExpress.XtraBars.BarStaticItem();
@@ -31,6 +32,7 @@ namespace VeterinerKlinigi.UI
             btnStok = new DevExpress.XtraBars.BarButtonItem();
             btnVeterinerler = new DevExpress.XtraBars.BarButtonItem();
             pageKlinik = new DevExpress.XtraBars.Ribbon.RibbonPage();
+            grpGenel = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             grpKayitlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             grpAyarlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             grpStok = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -42,13 +44,21 @@ namespace VeterinerKlinigi.UI
             //
             // ribbon
             //
-            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { btnSahipler, btnHastalar, bsiVeritabani, btnTanimlar, btnRandevular, btnVeterinerler, btnMuayeneler, btnAsilar, btnStok, bsiTarih, bsiAi });
-            ribbon.MaxItemId = 12;
+            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { btnSahipler, btnHastalar, bsiVeritabani, btnTanimlar, btnRandevular, btnVeterinerler, btnMuayeneler, btnAsilar, btnStok, bsiTarih, bsiAi, btnAnaSayfa });
+            ribbon.MaxItemId = 13;
             ribbon.Name = "ribbon";
             ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { pageKlinik });
             ribbon.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
             ribbon.ToolbarLocation = DevExpress.XtraBars.Ribbon.RibbonQuickAccessToolbarLocation.Hidden;
             ribbon.StatusBar = statusBar;
+            //
+            // btnAnaSayfa
+            //
+            btnAnaSayfa.Caption = "Ana Sayfa";
+            btnAnaSayfa.Id = 12;
+            btnAnaSayfa.Name = "btnAnaSayfa";
+            btnAnaSayfa.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnAnaSayfa.ItemClick += btnAnaSayfa_ItemClick;
             //
             // btnSahipler
             //
@@ -133,9 +143,15 @@ namespace VeterinerKlinigi.UI
             //
             // pageKlinik
             //
-            pageKlinik.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { grpKayitlar, grpStok, grpAyarlar });
+            pageKlinik.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { grpGenel, grpKayitlar, grpStok, grpAyarlar });
             pageKlinik.Name = "pageKlinik";
             pageKlinik.Text = "Klinik";
+            //
+            // grpGenel
+            //
+            grpGenel.ItemLinks.Add(btnAnaSayfa);
+            grpGenel.Name = "grpGenel";
+            grpGenel.Text = "Genel";
             //
             // grpKayitlar
             //
@@ -196,6 +212,8 @@ namespace VeterinerKlinigi.UI
         #endregion
 
         private DevExpress.XtraBars.Ribbon.RibbonControl ribbon;
+        private DevExpress.XtraBars.BarButtonItem btnAnaSayfa;
+        private DevExpress.XtraBars.Ribbon.RibbonPageGroup grpGenel;
         private DevExpress.XtraBars.BarButtonItem btnSahipler;
         private DevExpress.XtraBars.BarButtonItem btnHastalar;
         private DevExpress.XtraBars.BarStaticItem bsiVeritabani;
