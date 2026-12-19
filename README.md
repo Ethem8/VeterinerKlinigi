@@ -48,14 +48,14 @@ Bağımlılık yönü: `UI → Business → DataAccess → Entities`. Arayüz ka
 
 | Kavram | Projedeki karşılığı |
 |---|---|
-| Soyut sınıf | `BaseEntity` (ortak alanlar), `Kisi` (ortak kişi bilgileri) |
-| Kalıtım | `Sahip : Kisi`, `Veteriner : Kisi`, tüm varlıklar `: BaseEntity` |
+| Soyut sınıf | `BaseEntity` (ortak alanlar), `Kisi` (ortak kişi bilgileri), `ServisTemeli<T>`, `RaporTemeli` (tüm raporların temeli) |
+| Kalıtım | `Sahip : Kisi`, `Veteriner : Kisi`, tüm varlıklar `: BaseEntity`; tüm ekranlar `: TemelForm`; raporlar `: RaporTemeli : XtraReport` |
 | Çok biçimlilik | `Kisi.KisaTanim()` her alt sınıfta farklı (`override`) |
 | Arayüz | `IEntity`, `IRepository<T>` ve ondan türeyen `ISahipRepository`, `IRandevuRepository`...; `IServis<T>`; `IYapayZekaAsistani` (Gemini ve anahtarsız asistan aynı arayüzü uygular) |
 | Kapsülleme | Doğrulamalı property'ler (telefon, e-posta, kilo, stok, ücret) |
 | Generic yapılar | `IRepository<T> where T : BaseEntity`, `EfRepository<T>`, `BaseEntityConfiguration<T>` |
 | Koleksiyonlar | `List<Hayvan>`, `List<ReceteKalemi>`... ilişkiler |
-| İstisna yönetimi | Doğrulamada `ArgumentException`, stokta `InvalidOperationException`; arayüzde anlamlı mesajlar |
+| İstisna yönetimi | Doğrulamada `ArgumentException`, stokta `InvalidOperationException`; servislerde `IslemSonucu`; `HataYonetimi` ile yakalanmayan hatalar günlüğe yazılıp kullanıcıya gösterilir |
 
 ## Yapay zeka muayene asistanı
 
@@ -71,6 +71,18 @@ Tasarım notları:
 - **Gizlilik:** sahibin adı ve telefonu gönderilmez, sadece hastanın klinik bilgileri gönderilir.
 - Model ayar dosyasından değiştirilebilir. Varsayılan `gemini-3.5-flash-lite`: en hızlı Gemini modeli, düşünme seviyesi varsayılan olarak `minimal` olduğu için muayene sırasında birkaç saniyede cevap verir. Daha ayrıntılı ama yavaş değerlendirme için `gemini-3.6-flash` yazılabilir.
 
+## Ana sayfa, raporlar ve hata yönetimi
+
+- **Ana sayfa (özet paneli):** Uygulama açılınca gelir. Bugünkü randevu sayısı, bu ayın muayene sayısı ve cirosu, stokta dikkat edilecek ilaçlar ve geciken aşılar renkli kartlarda gösterilir. Altında günün randevuları, son 14 günün cirosu (DevExpress `ChartControl`), geciken/yaklaşan aşılar ve kritik stok listeleri vardır.
+- **Raporlar (DevExpress XtraReports):** Tüm raporlar soyut `RaporTemeli : XtraReport` sınıfından türer. A4 sayfa, klinik başlığı, sütun başlıkları, sayfa numarası ve yazdırma tarihi temel sınıfta bir kez yazılmıştır; alt sınıflar yalnızca sütunlarını (`RaporSutunu`) ve verisini verir.
+  - `RandevuListesiRaporu`: seçilen günün randevu listesi (resepsiyon çıktısı)
+  - `MuayeneListesiRaporu`: tarih aralığındaki muayeneler, muayene/ilaç/toplam ciro
+  - `MuayeneRaporu`: tek muayenenin çıktısı (hasta ve sahip, şikayet, bulgu, tanı, tedavi, reçete tablosu, toplam). Muayene penceresindeki **Yazdır** butonuyla açılır.
+  - Önizleme penceresinden yazdırılabilir, PDF/Excel/Word olarak kaydedilebilir.
+- **Excel'e aktar / Listeyi yazdır:** Ribbon'daki bu iki buton, açık olan ekrandaki listeyi (`GridControl`) `.xlsx` dosyasına aktarır veya yazdırma önizlemesinde açar. Tüm liste ekranlarında çalışır.
+- **Genel hata yönetimi:** Yakalanmayan bir hata olursa uygulama kapanmaz; kullanıcıya anlaşılır bir mesaj gösterilir ve ayrıntı `%LocalAppData%\VeterinerKlinigi\hatalar.log` dosyasına yazılır. Servis katmanındaki hatalar zaten `IslemSonucu` ile mesaja çevrilir.
+- **Ortak görünüm:** Tüm ekranlar `TemelForm`'dan türer; açılırken `Gorunum` sınıfı listelere (zebra satırlar, boş liste mesajı, tarih/para biçimi) ve butonlara (DevExpress SVG simgeleri, renkler) aynı stili uygular.
+
 ## Kurulum ve çalıştırma
 
 1. `git clone https://github.com/Ethem8/VeterinerKlinigi.git`
@@ -81,7 +93,13 @@ Tasarım notları:
 
 ## Ekran görüntüleri
 
-*Arayüz geliştirildikçe eklenecek.*
+| Ana sayfa (özet paneli) |
+|---|
+| ![Ana sayfa](docs/ekran/ana-sayfa.png) |
+
+| Muayene ve ciro raporu | Muayene / reçete çıktısı |
+|---|---|
+| ![Muayene ve ciro raporu](docs/ekran/muayene-ciro-raporu.png) | ![Muayene çıktısı](docs/ekran/muayene-recete-ciktisi.png) |
 
 ## Öğrenci
 

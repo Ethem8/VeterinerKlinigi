@@ -41,8 +41,8 @@ Föyde "projenin tek seferde yüklenmesi değil, süreç içinde gelişmesi bekl
 - [x] 15 Ara · İlaç/stok ekranı, kritik stok ve son kullanma tarihi uyarıları
 - [x] 16 Ara · `IYapayZekaAsistani` arayüzü, `GeminiAsistani` (Gemini REST API, `HttpClient`), API anahtarının `%LocalAppData%\VeterinerKlinigi\appsettings.Local.json`'dan okunması (repo dışında)
 - [x] 16 Ara · Muayene asistanı: notları özetleme, hekime ön değerlendirme ve takip önerisi
-- [ ] 19 Ara · Raporlar: günlük randevu listesi, muayene/reçete çıktısı (XtraReports, PDF) ve Excel'e aktarma
-- [ ] 19 Ara · Ana sayfa özet paneli (günün randevuları, kritik stok, geciken aşılar), genel hata yönetimi
+- [x] 19 Ara · Raporlar: günlük randevu listesi, muayene/ciro raporu, muayene/reçete çıktısı (XtraReports, PDF) ve Excel'e aktarma
+- [x] 19 Ara · Ana sayfa özet paneli (günün randevuları, ciro grafiği, kritik stok, geciken aşılar), genel hata yönetimi
 
 ## Teslim · 19 – 21 Aralık
 
