@@ -1,6 +1,8 @@
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
 using VeterinerKlinigi.DataAccess.Context;
+using VeterinerKlinigi.UI.Modeller;
+using VeterinerKlinigi.UI.Raporlar;
 using VeterinerKlinigi.UI.Formlar;
 using VeterinerKlinigi.UI.Yardimcilar;
 
@@ -16,6 +18,10 @@ namespace VeterinerKlinigi.UI
         {
             InitializeComponent();
 
+            btnRandevuRaporu.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.RandevuRaporu);
+            btnMuayeneRaporu.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.MuayeneRaporu);
+            btnExcel.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Excel);
+            btnListeYazdir.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Yazdir);
             btnAnaSayfa.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.AnaSayfa);
             btnSahipler.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Sahipler);
             btnHastalar.ImageOptions.SvgImage = Simgeler.Getir(Simgeler.Hastalar);
@@ -82,6 +88,86 @@ namespace VeterinerKlinigi.UI
         private void btnTanimlar_ItemClick(object sender, ItemClickEventArgs e)
         {
             FormuAc<TanimlarFormu>();
+        }
+
+        private void btnRandevuRaporu_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            using (var pencere = new RaporTarihFormu("Günlük Randevu Listesi", false, DateTime.Today, DateTime.Today))
+            {
+                if (pencere.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                using (var context = new KlinikDbContext())
+                {
+                    var sonuc = ServisFabrikasi.RandevuServisi(context).AralikListele(pencere.Baslangic, pencere.Baslangic.AddDays(1));
+                    if (!sonuc.Basarili)
+                    {
+                        Mesaj.Hata(this, sonuc.Mesaj);
+                        return;
+                    }
+                    var satirlar = sonuc.Veri.Select(r => new GunlukRandevuSatiri(r)).ToList();
+                    Disari.Onizle(new RandevuListesiRaporu(pencere.Baslangic, satirlar));
+                }
+            }
+        }
+
+        private void btnMuayeneRaporu_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            DateTime ayBasi = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            using (var pencere = new RaporTarihFormu("Muayene ve Ciro Raporu", true, ayBasi, DateTime.Today))
+            {
+                if (pencere.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                using (var context = new KlinikDbContext())
+                {
+                    var sonuc = ServisFabrikasi.MuayeneServisi(context).DetayliListele(pencere.Baslangic, pencere.Bitis.AddDays(1));
+                    if (!sonuc.Basarili)
+                    {
+                        Mesaj.Hata(this, sonuc.Mesaj);
+                        return;
+                    }
+                    var satirlar = sonuc.Veri.Select(m => new MuayeneListeSatiri(m)).ToList();
+                    Disari.Onizle(new MuayeneListesiRaporu(pencere.Baslangic, pencere.Bitis, satirlar));
+                }
+            }
+        }
+
+        /// <summary>Açık olan ekrandaki listeyi Excel'e aktarır (tüm liste ekranlarında çalışır).</summary>
+        private void btnExcel_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            Form ekran = ActiveMdiChild;
+            if (ekran == null)
+            {
+                Mesaj.Hata(this, "Önce bir liste ekranı açın (ör. Hastalar, Muayeneler).");
+                return;
+            }
+            Disari.ExceleAktar(this, Disari.IlkListe(ekran), DosyaAdi(ekran.Text));
+        }
+
+        /// <summary>Açık olan ekrandaki listeyi yazdırma önizlemesinde açar.</summary>
+        private void btnListeYazdir_ItemClick(object sender, ItemClickEventArgs e)
+        {
+            var liste = ActiveMdiChild == null ? null : Disari.IlkListe(ActiveMdiChild);
+            if (liste == null)
+            {
+                Mesaj.Hata(this, "Açık ekranda yazdırılabilecek bir liste yok.");
+                return;
+            }
+            liste.ShowRibbonPrintPreview();
+        }
+
+        private static string DosyaAdi(string baslik)
+        {
+            foreach (char c in Path.GetInvalidFileNameChars())
+            {
+                baslik = baslik.Replace(c, '_');
+            }
+            return baslik.Replace(' ', '_');
         }
 
         /// <summary>

@@ -45,6 +45,7 @@ namespace VeterinerKlinigi.UI.Formlar
             lblToplam = new DevExpress.XtraEditors.LabelControl();
             pnlButonlar = new DevExpress.XtraEditors.PanelControl();
             btnKaydet = new DevExpress.XtraEditors.SimpleButton();
+            btnYazdir = new DevExpress.XtraEditors.SimpleButton();
             btnVazgec = new DevExpress.XtraEditors.SimpleButton();
             ((System.ComponentModel.ISupportInitialize)layoutDetay).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Root).BeginInit();
@@ -194,6 +195,7 @@ namespace VeterinerKlinigi.UI.Formlar
             pnlButonlar.Controls.Add(btnAiDegerlendir);
             pnlButonlar.Controls.Add(btnAiOzet);
             pnlButonlar.Controls.Add(lblAi);
+            pnlButonlar.Controls.Add(btnYazdir);
             pnlButonlar.Controls.Add(btnKaydet);
             pnlButonlar.Controls.Add(btnVazgec);
             pnlButonlar.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -223,6 +225,16 @@ namespace VeterinerKlinigi.UI.Formlar
             lblAi.Location = new System.Drawing.Point(378, 18);
             lblAi.Name = "lblAi";
             lblAi.Text = "";
+            //
+            // btnYazdir
+            //
+            btnYazdir.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            btnYazdir.Location = new System.Drawing.Point(658, 10);
+            btnYazdir.Name = "btnYazdir";
+            btnYazdir.Size = new System.Drawing.Size(110, 30);
+            btnYazdir.Text = "Yazdır";
+            btnYazdir.Visible = false;
+            btnYazdir.Click += btnYazdir_Click;
             //
             // btnKaydet
             //
@@ -304,6 +316,7 @@ namespace VeterinerKlinigi.UI.Formlar
         private DevExpress.XtraEditors.LabelControl lblToplam;
         private DevExpress.XtraEditors.PanelControl pnlButonlar;
         private DevExpress.XtraEditors.SimpleButton btnKaydet;
+        private DevExpress.XtraEditors.SimpleButton btnYazdir;
         private DevExpress.XtraEditors.SimpleButton btnVazgec;
     }
 }

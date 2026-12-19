@@ -178,6 +178,7 @@ namespace VeterinerKlinigi.DataAccess.Concrete
         {
             return Tablo.Include(m => m.Hayvan).ThenInclude(h => h.Sahip)
                         .Include(m => m.Hayvan).ThenInclude(h => h.Tur)
+                        .Include(m => m.Hayvan).ThenInclude(h => h.Irk)
                         .Include(m => m.Veteriner)
                         .Include(m => m.ReceteKalemleri).ThenInclude(k => k.Ilac)
                         .AsSplitQuery()

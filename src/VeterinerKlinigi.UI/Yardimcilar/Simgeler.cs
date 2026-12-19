@@ -8,6 +8,10 @@ namespace VeterinerKlinigi.UI.Yardimcilar
     {
         // Yollar DevExpress.Images kütüphanesindeki adlarla birebir aynı yazılmalı.
         public const string AnaSayfa = "SvgImages/Icon Builder/Actions_Home.svg";
+        public const string RandevuRaporu = "SvgImages/Business Objects/BO_Report.svg";
+        public const string MuayeneRaporu = "SvgImages/Export/ExportToPDF.svg";
+        public const string Excel = "SvgImages/Export/ExportToXLSX.svg";
+        public const string Yazdir = "SvgImages/Icon Builder/Actions_Print.svg";
         public const string Sahipler = "SvgImages/Business Objects/BO_Customer.svg";
         public const string Hastalar = "SvgImages/Business Objects/BO_Contact.svg";
         public const string Randevular = "SvgImages/Scheduling/Calendar.svg";

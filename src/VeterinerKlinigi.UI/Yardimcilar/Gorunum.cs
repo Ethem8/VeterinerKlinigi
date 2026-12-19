@@ -21,6 +21,8 @@ namespace VeterinerKlinigi.UI.Yardimcilar
         private static readonly (string AdParcasi, string Simge)[] ButonSimgeleri =
         {
             ("Kaydet", "SvgImages/Save/Save.svg"),
+            ("Yazdir", "SvgImages/Icon Builder/Actions_Print.svg"),
+            ("RaporAl", "SvgImages/Business Objects/BO_Report.svg"),
             ("GeriAl", "SvgImages/History/Undo.svg"),
             ("Yeni", "SvgImages/Icon Builder/Actions_Add.svg"),
             ("StokGirisi", "SvgImages/Icon Builder/Actions_Add.svg"),

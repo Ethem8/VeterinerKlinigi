@@ -59,6 +59,7 @@ namespace VeterinerKlinigi.UI.Formlar
 
             EditorleriAyarla();
             DuzeniKur();
+            btnYazdir.Visible = !YeniMi; // kaydedilmemiş muayenenin çıktısı alınmaz
             if (!SecimListeleriniYukle())
             {
                 BeginInvoke(new Action(Close));
@@ -496,6 +497,21 @@ namespace VeterinerKlinigi.UI.Formlar
         private static string BosIseNull(string metin)
         {
             return string.IsNullOrWhiteSpace(metin) ? null : metin.Trim();
+        }
+
+        /// <summary>Kayıtlı muayenenin (hasta bilgileri, notlar ve reçete) çıktısını önizlemede açar.</summary>
+        private void btnYazdir_Click(object sender, EventArgs e)
+        {
+            using (var context = new KlinikDbContext())
+            {
+                var sonuc = ServisFabrikasi.MuayeneServisi(context).DetayliGetir(_muayeneId);
+                if (!sonuc.Basarili)
+                {
+                    Mesaj.Hata(this, sonuc.Mesaj);
+                    return;
+                }
+                Disari.Onizle(new Raporlar.MuayeneRaporu(sonuc.Veri));
+            }
         }
     }
 }
