@@ -1,3 +1,4 @@
+using System.IO;
 using DevExpress.Images;
 using DevExpress.Utils.Svg;
 
@@ -21,12 +22,23 @@ namespace VeterinerKlinigi.UI.Yardimcilar
         public const string Stok = "SvgImages/Business Objects/BO_Product.svg";
         public const string Tanimlar = "SvgImages/Business Objects/BO_Category.svg";
 
-        /// <summary>Simge bulunamazsa null döner; buton simgesiz görünür ama uygulama çalışmaya devam eder.</summary>
+        /// <summary>
+        /// Simgeyi getirir. Kütüphane kaynak adlarını küçük harfle tuttuğu için önce yol olduğu gibi,
+        /// sonra küçük harfle, en son yalnızca dosya adıyla (ör. "bo_customer") aranır.
+        /// Simge bulunamazsa null döner; buton simgesiz görünür ama uygulama çalışmaya devam eder.
+        /// </summary>
         public static SvgImage Getir(string yol)
         {
+            if (string.IsNullOrEmpty(yol))
+            {
+                return null;
+            }
+
             try
             {
-                return ImageResourceCache.Default.GetSvgImage(yol);
+                return ImageResourceCache.Default.GetSvgImage(yol)
+                       ?? ImageResourceCache.Default.GetSvgImage(yol.ToLowerInvariant())
+                       ?? ImageResourceCache.Default.GetSvgImageById(Path.GetFileNameWithoutExtension(yol));
             }
             catch (Exception)
             {
