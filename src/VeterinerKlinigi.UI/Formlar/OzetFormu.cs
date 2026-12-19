@@ -66,7 +66,8 @@ namespace VeterinerKlinigi.UI.Formlar
             govde.Controls.Add(Grup("Geciken ve " + AsiTakipGunu + " gün içinde yapılacak aşılar", gridAsilar), 0, 1);
             govde.Controls.Add(Grup("Stokta dikkat edilecek ilaçlar", gridStok), 1, 1);
 
-            var kartlar = new TableLayoutPanel { Dock = DockStyle.Top, Height = 104, ColumnCount = 5, RowCount = 1, Padding = new Padding(8, 0, 8, 0) };
+            var kartlar = new TableLayoutPanel { Dock = DockStyle.Top, Height = Olcekle(112), ColumnCount = 5, RowCount = 1, Padding = new Padding(8, 0, 8, 0) };
+            kartlar.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             OzetKarti[] tumKartlar = { kartRandevu, kartMuayene, kartCiro, kartStok, kartAsi };
             for (int i = 0; i < tumKartlar.Length; i++)
             {
@@ -74,7 +75,7 @@ namespace VeterinerKlinigi.UI.Formlar
                 kartlar.Controls.Add(tumKartlar[i], i, 0);
             }
 
-            var ust = new PanelControl { Dock = DockStyle.Top, Height = 56, BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
+            var ust = new PanelControl { Dock = DockStyle.Top, Height = Olcekle(56), BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
             lblKarsilama.Appearance.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
             lblKarsilama.Appearance.Options.UseFont = true;
             lblKarsilama.Location = new Point(18, 14);
@@ -96,6 +97,12 @@ namespace VeterinerKlinigi.UI.Formlar
             Controls.Add(ust);
             ClientSize = new Size(1100, 700);
             ResumeLayout(true);
+        }
+
+        /// <summary>Kodla verilen piksel ölçülerini ekran ölçeğine (DPI) göre büyütür.</summary>
+        private int Olcekle(int piksel)
+        {
+            return (int)(piksel * DeviceDpi / 96f);
         }
 
         private static GridView GridHazirla(GridControl grid)
@@ -216,6 +223,7 @@ namespace VeterinerKlinigi.UI.Formlar
 
             public OzetKarti(string baslik, Color renk)
             {
+                float olcek = DeviceDpi / 96f;
                 Dock = DockStyle.Fill;
                 Margin = new Padding(6);
                 BackColor = renk;
@@ -224,15 +232,15 @@ namespace VeterinerKlinigi.UI.Formlar
                 var lblBaslik = new Label
                 {
                     Text = baslik.ToUpper(new System.Globalization.CultureInfo("tr-TR")),
-                    Dock = DockStyle.Top, Height = 20, ForeColor = Color.FromArgb(235, 240, 250),
+                    Dock = DockStyle.Top, Height = (int)(20 * olcek), ForeColor = Color.FromArgb(235, 240, 250),
                     Font = new Font("Segoe UI", 8.5F, FontStyle.Bold)
                 };
                 lblDeger.Dock = DockStyle.Top;
-                lblDeger.Height = 40;
+                lblDeger.Height = (int)(42 * olcek);
                 lblDeger.ForeColor = Color.White;
                 lblDeger.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
                 lblAciklama.Dock = DockStyle.Top;
-                lblAciklama.Height = 18;
+                lblAciklama.Height = (int)(20 * olcek);
                 lblAciklama.ForeColor = Color.FromArgb(225, 232, 245);
                 lblAciklama.Font = new Font("Segoe UI", 8.5F);
 

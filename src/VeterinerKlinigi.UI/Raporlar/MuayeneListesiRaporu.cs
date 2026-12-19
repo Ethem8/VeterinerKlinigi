@@ -9,7 +9,7 @@ namespace VeterinerKlinigi.UI.Raporlar
             : base("Muayene ve Ciro Raporu", baslangic.ToString("dd.MM.yyyy") + " – " + bitis.ToString("dd.MM.yyyy"))
         {
             TabloOlustur(
-                new RaporSutunu("Tarih", nameof(MuayeneListeSatiri.Tarih), 1.3f, "{0:dd.MM.yyyy HH:mm}"),
+                new RaporSutunu("Tarih", nameof(MuayeneListeSatiri.Tarih), 1.7f, "{0:dd.MM.yyyy HH:mm}"),
                 new RaporSutunu("Hasta", nameof(MuayeneListeSatiri.Hasta), 1.5f),
                 new RaporSutunu("Sahibi", nameof(MuayeneListeSatiri.Sahip), 1.4f),
                 new RaporSutunu("Veteriner", nameof(MuayeneListeSatiri.Veteriner), 1.4f),

@@ -126,12 +126,12 @@ namespace VeterinerKlinigi.UI.Formlar
                 Root.AddItem("Veteriner *", lkpVeteriner);
                 LayoutControlItem tarih = Root.AddItem(string.Empty, lblTarih);
                 tarih.TextVisible = false;
-                Yukseklik(Root.AddItem("Şikayet *", memoSikayet), 50);
-                Yukseklik(Root.AddItem("Bulgular", memoBulgular), 80);
+                Yukseklik(Root.AddItem("Şikayet *", memoSikayet), 60);
+                Yukseklik(Root.AddItem("Bulgular", memoBulgular), 90);
                 Root.AddItem("Tanı", txtTani);
-                Yukseklik(Root.AddItem("Tedavi / Öneri", memoTedavi), 70);
+                Yukseklik(Root.AddItem("Tedavi / Öneri", memoTedavi), 80);
                 Root.AddItem("Muayene Ücreti (₺)", spnUcret);
-                Yukseklik(Root.AddItem("Yapay Zeka Özeti", memoAiOzet), 70);
+                Yukseklik(Root.AddItem("Yapay Zeka Özeti", memoAiOzet), 90);
                 Root.AddItem(new EmptySpaceItem());
             }
             finally
@@ -140,8 +140,10 @@ namespace VeterinerKlinigi.UI.Formlar
             }
         }
 
-        private static void Yukseklik(LayoutControlItem oge, int yukseklik)
+        /// <summary>Çok satırlı alanın yüksekliği; ekran ölçeğine (DPI) göre büyütülür, yoksa yazı kesilir.</summary>
+        private void Yukseklik(LayoutControlItem oge, int yukseklik)
         {
+            yukseklik = (int)(yukseklik * DeviceDpi / 96f);
             oge.SizeConstraintsType = SizeConstraintsType.Custom;
             oge.MinSize = new Size(100, yukseklik);
             oge.MaxSize = new Size(0, yukseklik);

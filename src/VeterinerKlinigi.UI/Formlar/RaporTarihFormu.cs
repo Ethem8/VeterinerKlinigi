@@ -13,18 +13,21 @@ namespace VeterinerKlinigi.UI.Formlar
         public RaporTarihFormu(string baslik, bool aralik, DateTime baslangic, DateTime bitis)
         {
             _aralik = aralik;
+            SuspendLayout();
             Text = baslik;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
-            ClientSize = new Size(360, aralik ? 150 : 112);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            ClientSize = new Size(400, aralik ? 160 : 120);
 
             int y = 18;
             Controls.Add(new LabelControl { Text = aralik ? "Başlangıç:" : "Tarih:", Location = new Point(18, y + 4) });
             dtBaslangic.Location = new Point(110, y);
-            dtBaslangic.Size = new Size(230, 24);
+            dtBaslangic.Size = new Size(270, 24);
             dtBaslangic.DateTime = baslangic;
             Controls.Add(dtBaslangic);
 
@@ -33,19 +36,20 @@ namespace VeterinerKlinigi.UI.Formlar
                 y += 36;
                 Controls.Add(new LabelControl { Text = "Bitiş:", Location = new Point(18, y + 4) });
                 dtBitis.Location = new Point(110, y);
-                dtBitis.Size = new Size(230, 24);
+                dtBitis.Size = new Size(270, 24);
                 dtBitis.DateTime = bitis;
                 Controls.Add(dtBitis);
             }
 
             y += 44;
-            var btnTamam = new SimpleButton { Name = "btnRaporAl", Text = "Raporu Göster", Location = new Point(110, y), Size = new Size(130, 32) };
-            var btnVazgec = new SimpleButton { Name = "btnVazgec", Text = "Vazgeç", Location = new Point(246, y), Size = new Size(94, 32), DialogResult = DialogResult.Cancel };
+            var btnTamam = new SimpleButton { Name = "btnRaporAl", Text = "Raporu Göster", Location = new Point(110, y), Size = new Size(150, 34) };
+            var btnVazgec = new SimpleButton { Name = "btnVazgec", Text = "Vazgeç", Location = new Point(270, y), Size = new Size(110, 34), DialogResult = DialogResult.Cancel };
             btnTamam.Click += btnTamam_Click;
             Controls.Add(btnTamam);
             Controls.Add(btnVazgec);
             AcceptButton = btnTamam;
             CancelButton = btnVazgec;
+            ResumeLayout(false); // ekran ölçeği (DPI) burada uygulanır
         }
 
         public DateTime Baslangic
