@@ -83,6 +83,11 @@ Tasarım notları:
 - **Genel hata yönetimi:** Yakalanmayan bir hata olursa uygulama kapanmaz; kullanıcıya anlaşılır bir mesaj gösterilir ve ayrıntı `%LocalAppData%\VeterinerKlinigi\hatalar.log` dosyasına yazılır. Servis katmanındaki hatalar zaten `IslemSonucu` ile mesaja çevrilir.
 - **Ortak görünüm:** Tüm ekranlar `TemelForm`'dan türer; açılırken `Gorunum` sınıfı listelere (zebra satırlar, boş liste mesajı, tarih/para biçimi) ve butonlara (DevExpress SVG simgeleri, renkler) aynı stili uygular.
 
+## Proje raporu ve diyagramlar
+
+- Yazılı rapor: [docs/Veteriner_Klinigi_Proje_Raporu.docx](docs/Veteriner_Klinigi_Proje_Raporu.docx)
+- Diyagramlar: [katman mimarisi](docs/diyagramlar/mimari.png), [ER diyagramı](docs/diyagramlar/er.png), [sınıf hiyerarşisi](docs/diyagramlar/siniflar.png)
+
 ## Kurulum ve çalıştırma
 
 1. `git clone https://github.com/Ethem8/VeterinerKlinigi.git`
