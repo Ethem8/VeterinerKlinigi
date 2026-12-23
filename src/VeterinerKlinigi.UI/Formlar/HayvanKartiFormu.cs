@@ -100,6 +100,10 @@ namespace VeterinerKlinigi.UI.Formlar
             {
                 sutun.DisplayFormat.FormatType = FormatType.DateTime;
                 sutun.DisplayFormat.FormatString = bicim;
+
+                // Tarih sütunu daralıp kesilmesin; uzun metinler kalan yere sığar.
+                sutun.Width = TextRenderer.MeasureText(DateTime.Now.ToString(bicim), gorunum.GridControl.Font).Width + 24;
+                sutun.OptionsColumn.FixedWidth = true;
             }
         }
 
