@@ -15,6 +15,7 @@ namespace VeterinerKlinigi.UI
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
             VeterinerKlinigi.UI.Yardimcilar.HataYonetimi.Baslat();
+            VeterinerKlinigi.UI.Yardimcilar.Turkce.Uygula();
 
             // DevExpress görünümü: tüm formlarda modern Windows 11 tarzı tema ve biraz daha büyük,
             // okunaklı yazı tipi (kontroller oluşmadan önce ayarlanmalı).

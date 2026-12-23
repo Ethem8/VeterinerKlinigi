@@ -24,6 +24,8 @@ namespace VeterinerKlinigi.UI.Yardimcilar
             ("Yazdir", "SvgImages/Icon Builder/Actions_Print.svg"),
             ("RaporAl", "SvgImages/Business Objects/BO_Report.svg"),
             ("GeriAl", "SvgImages/History/Undo.svg"),
+            // "Yenile", "Yeni"yi de içerdiği için listede ondan önce olmalı.
+            ("Yenile", "SvgImages/Icon Builder/Actions_Refresh.svg"),
             ("Yeni", "SvgImages/Icon Builder/Actions_Add.svg"),
             ("StokGirisi", "SvgImages/Icon Builder/Actions_Add.svg"),
             ("Ekle", "SvgImages/Icon Builder/Actions_Add.svg"),
@@ -33,7 +35,6 @@ namespace VeterinerKlinigi.UI.Yardimcilar
             ("Duzelt", "SvgImages/Icon Builder/Actions_Edit.svg"),
             ("Ac", "SvgImages/Icon Builder/Actions_Edit.svg"),
             ("Listele", "SvgImages/Icon Builder/Actions_Refresh.svg"),
-            ("Yenile", "SvgImages/Icon Builder/Actions_Refresh.svg"),
             ("Bugun", "SvgImages/Scheduling/Today.svg"),
             ("Tamamlandi", "SvgImages/Icon Builder/Actions_CheckCircled.svg"),
             ("Geldi", "SvgImages/Icon Builder/Actions_Check.svg"),

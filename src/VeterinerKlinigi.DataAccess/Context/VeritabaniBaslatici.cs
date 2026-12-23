@@ -155,9 +155,12 @@ namespace VeterinerKlinigi.DataAccess.Context
 
                 context.Sahipler.AddRange(ali, zeynep, can);
 
-                // ---------- Yarın için örnek randevular ----------
-                DateTime yarin = DateTime.Today.AddDays(1);
+                // ---------- Bugün ve yarın için örnek randevular (ana sayfa ilk açılışta dolu görünsün) ----------
+                DateTime bugun = DateTime.Today;
+                DateTime yarin = bugun.AddDays(1);
                 context.Randevular.AddRange(
+                    new Randevu { Hayvan = can.Hayvanlar[0], Veteriner = vetAyse, BaslangicZamani = bugun.AddHours(10), Neden = "Gaga kontrolü" },
+                    new Randevu { Hayvan = can.Hayvanlar[1], Veteriner = vetMehmet, BaslangicZamani = bugun.AddHours(15), Neden = "Dış parazit uygulaması" },
                     new Randevu { Hayvan = ali.Hayvanlar[0], Veteriner = vetAyse, BaslangicZamani = yarin.AddHours(10), Neden = "Yıllık kontrol ve karma aşı" },
                     new Randevu { Hayvan = zeynep.Hayvanlar[0], Veteriner = vetAyse, BaslangicZamani = yarin.AddHours(11), Neden = "İştahsızlık" },
                     new Randevu { Hayvan = ali.Hayvanlar[1], Veteriner = vetMehmet, BaslangicZamani = yarin.AddHours(14), SureDakika = 45, Neden = "Patide yara" });
