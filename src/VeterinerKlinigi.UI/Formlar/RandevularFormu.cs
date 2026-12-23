@@ -68,9 +68,11 @@ namespace VeterinerKlinigi.UI.Formlar
             takvim.DayView.ShowWorkTimeOnly = true;
             takvim.DayView.ShowAllDayArea = false;
             takvim.DayView.TimeScale = TimeSpan.FromMinutes(15);
+            takvim.DayView.TimeRulers.Add(new TimeRuler()); // solda saatler
             takvim.WorkWeekView.WorkTime = mesai;
             takvim.WorkWeekView.ShowWorkTimeOnly = true;
             takvim.WorkWeekView.ShowAllDayArea = false;
+            takvim.WorkWeekView.TimeRulers.Add(new TimeRuler());
 
             // Sürükle-bırak, yerinde düzenleme ve takvimin kendi formları kapalı;
             // değişiklikler sadece RandevuDuzenleFormu üzerinden (iş kuralları uygulanarak) yapılır.
@@ -85,6 +87,12 @@ namespace VeterinerKlinigi.UI.Formlar
         }
 
         // ---------- Veri ----------
+
+        protected override void VerileriYenile()
+        {
+            VeterinerleriYukle();
+            RandevulariYukle(takvim.Start);
+        }
 
         private void VeterinerleriYukle()
         {

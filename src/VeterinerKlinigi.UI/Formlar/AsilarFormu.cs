@@ -48,6 +48,12 @@ namespace VeterinerKlinigi.UI.Formlar
             TurleriListele(0);
         }
 
+        protected override void VerileriYenile()
+        {
+            TakipListele();
+            KayitlariListele();
+        }
+
         // ---------- Takip ----------
 
         private void TakipListele()

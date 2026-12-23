@@ -40,6 +40,23 @@ namespace VeterinerKlinigi.UI
             bsiAi.ImageOptions.SvgImage = Simgeler.Getir("SvgImages/Icon Builder/Business_Idea.svg");
         }
 
+        private TemelForm _sonSekme;
+
+        /// <summary>Sekme değişince yeni açılan sekme güncel verilerle gösterilir (ör. reçeteden sonra stok).</summary>
+        protected override void OnMdiChildActivate(EventArgs e)
+        {
+            base.OnMdiChildActivate(e);
+
+            var yeniSekme = ActiveMdiChild as TemelForm;
+            if (ReferenceEquals(yeniSekme, _sonSekme))
+            {
+                return;
+            }
+            _sonSekme?.SekmedenAyrildi();
+            _sonSekme = yeniSekme;
+            yeniSekme?.SekmeyeDonuldu();
+        }
+
         private void AnaForm_Load(object sender, EventArgs e)
         {
             // Uygulama açılınca günün özeti (ana sayfa) gelsin.

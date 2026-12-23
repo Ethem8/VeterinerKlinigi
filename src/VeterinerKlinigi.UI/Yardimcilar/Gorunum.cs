@@ -67,6 +67,10 @@ namespace VeterinerKlinigi.UI.Yardimcilar
                     case SimpleButton buton:
                         ButonuDuzenle(buton);
                         break;
+                    case SpinEdit sayi:
+                        // Kutuya girince eski değer (ör. 0) seçilir; yazılan sayı onun yerine geçer.
+                        sayi.Enter += (s, e) => sayi.BeginInvoke(new Action(sayi.SelectAll));
+                        break;
                     case GroupControl grup:
                         grup.AppearanceCaption.Font = new Font(grup.AppearanceCaption.Font, FontStyle.Bold);
                         grup.AppearanceCaption.Options.UseFont = true;

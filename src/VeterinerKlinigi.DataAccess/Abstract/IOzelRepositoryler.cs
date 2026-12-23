@@ -66,6 +66,9 @@ namespace VeterinerKlinigi.DataAccess.Abstract
     {
         /// <summary>Stoğu kritik seviyede veya altında olan ilaçlar.</summary>
         List<Ilac> KritikStoktakiler();
+
+        /// <summary>İlacın veritabanındaki güncel stoğu; ilaç yoksa null.</summary>
+        int? StokMiktariGetir(int ilacId);
     }
 
     public interface IAsiKaydiRepository : IRepository<AsiKaydi>

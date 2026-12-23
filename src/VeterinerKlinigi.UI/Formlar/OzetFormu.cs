@@ -51,6 +51,11 @@ namespace VeterinerKlinigi.UI.Formlar
             Yukle();
         }
 
+        protected override void VerileriYenile()
+        {
+            Yukle();
+        }
+
         /// <summary>Ekranı kodla oluşturur: üstte karşılama ve 5 özet kartı, altta 2x2 panel.</summary>
         private void EkraniKur()
         {

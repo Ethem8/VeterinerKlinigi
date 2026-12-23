@@ -198,6 +198,14 @@ namespace VeterinerKlinigi.DataAccess.Concrete
                         .OrderBy(i => i.StokMiktari)
                         .ToList();
         }
+
+        public int? StokMiktariGetir(int ilacId)
+        {
+            // Sadece sayı okunur; kayıt izlemeye (tracking) alınmadığı için ardından yapılan güncellemeyle çakışmaz.
+            return Tablo.Where(i => i.Id == ilacId)
+                        .Select(i => (int?)i.StokMiktari)
+                        .FirstOrDefault();
+        }
     }
 
     public class EfAsiKaydiRepository : EfRepository<AsiKaydi>, IAsiKaydiRepository

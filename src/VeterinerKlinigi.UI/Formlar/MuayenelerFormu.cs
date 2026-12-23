@@ -22,6 +22,11 @@ namespace VeterinerKlinigi.UI.Formlar
             Listele(0);
         }
 
+        protected override void VerileriYenile()
+        {
+            Listele(gridViewMuayeneler.GetFocusedRow() is MuayeneListeSatiri secili ? secili.Id : 0);
+        }
+
         private void btnListele_Click(object sender, EventArgs e)
         {
             Listele(0);

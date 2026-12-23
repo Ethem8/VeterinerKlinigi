@@ -77,6 +77,25 @@ namespace VeterinerKlinigi.UI.Formlar
 
         // ---------- Listeleme ----------
 
+        /// <summary>Yarım kalmış bir düzenleme yoksa liste yenilenir (yazılanlar kaybolmasın diye).</summary>
+        protected override void VerileriYenile()
+        {
+            if (gridViewIlaclar.GetFocusedRow() is IlacSatiri secili && secili.Kaynak.Id == _seciliId && !DetayDegistiMi(secili.Kaynak))
+            {
+                Listele(_seciliId);
+            }
+        }
+
+        private bool DetayDegistiMi(Ilac ilac)
+        {
+            return txtAd.Text != ilac.Ad
+                || txtEtken.Text != (ilac.EtkenMadde ?? string.Empty)
+                || cmbBirim.SelectedIndex != (int)ilac.Birim
+                || spnFiyat.Value != ilac.BirimFiyat
+                || Convert.ToInt32(spnKritik.Value) != ilac.KritikSeviye
+                || !Equals(dtSkt.EditValue as DateTime?, ilac.SonKullanmaTarihi);
+        }
+
         private void Listele(int secilecekId)
         {
             List<IlacSatiri> satirlar;
