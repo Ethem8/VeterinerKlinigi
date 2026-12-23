@@ -20,7 +20,6 @@ namespace VeterinerKlinigi.UI.Yardimcilar
         /// <summary>Buton adına göre (btnKaydet, btnSil...) simge ve renk: ad parçası → simge yolu.</summary>
         private static readonly (string AdParcasi, string Simge)[] ButonSimgeleri =
         {
-            ("Kaydet", "SvgImages/Save/Save.svg"),
             ("Yazdir", "SvgImages/Icon Builder/Actions_Print.svg"),
             ("RaporAl", "SvgImages/Business Objects/BO_Report.svg"),
             ("GeriAl", "SvgImages/History/Undo.svg"),
@@ -171,7 +170,7 @@ namespace VeterinerKlinigi.UI.Yardimcilar
         }
 
         /// <summary>
-        /// Buton adına göre simge eklenir; Kaydet ana renkte, Sil kırmızı yazılı olur.
+        /// Buton adına göre simge eklenir; Kaydet ana renkte (simgesiz), Sil kırmızı yazılı olur.
         /// Simge sığmayacak kadar dar butonlarda sadece yazı kalır (yazı kesilmesin diye).
         /// </summary>
         public static void ButonuDuzenle(SimpleButton buton)
@@ -191,7 +190,6 @@ namespace VeterinerKlinigi.UI.Yardimcilar
                 buton.Appearance.BackColor = AnaRenk;
                 buton.Appearance.ForeColor = Color.White;
                 buton.Appearance.Font = new Font(buton.Font, FontStyle.Bold);
-                buton.ImageOptions.SvgImageColorizationMode = SvgImageColorizationMode.Full; // simge de beyaz
                 buton.Appearance.Options.UseBackColor = true;
                 buton.Appearance.Options.UseForeColor = true;
                 buton.Appearance.Options.UseFont = true;
