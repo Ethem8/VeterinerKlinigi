@@ -86,6 +86,8 @@ Tasarım notları:
 ## Proje raporu ve diyagramlar
 
 - Yazılı rapor: [docs/Veteriner_Klinigi_Proje_Raporu.docx](docs/Veteriner_Klinigi_Proje_Raporu.docx)
+- Uygulamadan alınmış örnek PDF çıktısı: [docs/Ornek_Ciro_Raporu.pdf](docs/Ornek_Ciro_Raporu.pdf)
+- Kurulum dosyasının (setup.exe) NSIS betiği: [kurulum/kurulum.nsi](kurulum/kurulum.nsi); derlenmiş uygulama dosyaları `kurulum/app/` klasörüne konup `makensis kurulum.nsi` ile üretilir
 - Diyagramlar: [katman mimarisi](docs/diyagramlar/mimari.png), [ER diyagramı](docs/diyagramlar/er.png), [sınıf hiyerarşisi](docs/diyagramlar/siniflar.png)
 
 ## Kurulum ve çalıştırma

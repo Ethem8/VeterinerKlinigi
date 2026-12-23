@@ -435,3 +435,7 @@ FodyWeavers.xsd
 # API anahtarı ve yerel ayarlar repoya YÜKLENMEZ (föy 2.4)
 appsettings.Local.json
 *.secrets.json
+
+# Kurulum çıktıları
+kurulum/app/
+kurulum/*.exe
