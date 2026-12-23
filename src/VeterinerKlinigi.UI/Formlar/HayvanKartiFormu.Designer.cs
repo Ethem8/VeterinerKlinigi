@@ -73,6 +73,9 @@ namespace VeterinerKlinigi.UI.Formlar
             lblBilgi.AllowHtmlString = true;
             lblBilgi.Appearance.Font = new System.Drawing.Font("Segoe UI", 10F);
             lblBilgi.Appearance.Options.UseFont = true;
+            lblBilgi.Appearance.Options.UseTextOptions = true;
+            lblBilgi.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            lblBilgi.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top;
             lblBilgi.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblBilgi.Location = new System.Drawing.Point(16, 54);
             lblBilgi.Name = "lblBilgi";

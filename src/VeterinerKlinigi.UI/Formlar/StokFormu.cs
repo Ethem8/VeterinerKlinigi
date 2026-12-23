@@ -147,7 +147,10 @@ namespace VeterinerKlinigi.UI.Formlar
                 case IlacSatiri.SktYaklasiyor:
                     e.Appearance.BackColor = Color.FromArgb(255, 249, 196);
                     break;
+                default:
+                    return;
             }
+            e.HighPriority = true; // dönüşümlü satır renginin üstüne çıksın
         }
 
         private void gridViewIlaclar_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e)

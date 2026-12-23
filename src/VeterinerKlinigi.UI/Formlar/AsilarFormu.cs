@@ -85,6 +85,7 @@ namespace VeterinerKlinigi.UI.Formlar
             e.Appearance.BackColor = satir.Durum == AsiTakipSatiri.Gecikmis
                 ? Color.FromArgb(255, 205, 210)
                 : Color.FromArgb(255, 236, 179);
+            e.HighPriority = true; // dönüşümlü satır renginin üstüne çıksın
         }
 
         // ---------- Tüm kayıtlar ----------
