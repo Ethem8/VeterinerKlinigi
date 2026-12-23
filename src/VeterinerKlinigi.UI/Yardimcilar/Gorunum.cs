@@ -68,8 +68,7 @@ namespace VeterinerKlinigi.UI.Yardimcilar
                         ButonuDuzenle(buton);
                         break;
                     case SpinEdit sayi:
-                        // Kutuya girince eski değer (ör. 0) seçilir; yazılan sayı onun yerine geçer.
-                        sayi.Enter += (s, e) => sayi.BeginInvoke(new Action(sayi.SelectAll));
+                        SayiKutusunuDuzenle(sayi);
                         break;
                     case GroupControl grup:
                         grup.AppearanceCaption.Font = new Font(grup.AppearanceCaption.Font, FontStyle.Bold);
@@ -79,6 +78,26 @@ namespace VeterinerKlinigi.UI.Yardimcilar
 
                 FormuDuzenle(kontrol); // iç içe paneller, sekmeler
             }
+        }
+
+        /// <summary>
+        /// Sayı kutusuna ilk tıklanışta eski değer (ör. 0) seçilir; yazılan sayı onun yerine geçer.
+        /// Seçim fare bırakılınca yapılır, çünkü tıklama imleci yerleştirip daha erken seçimi bozar.
+        /// (Tab ile girişte DevExpress zaten tümünü seçer.)
+        /// </summary>
+        private static void SayiKutusunuDuzenle(SpinEdit sayi)
+        {
+            bool tiklamaylaGirildi = false;
+            sayi.Enter += (s, e) => tiklamaylaGirildi = Control.MouseButtons == MouseButtons.Left;
+            sayi.Leave += (s, e) => tiklamaylaGirildi = false;
+            sayi.MouseUp += (s, e) =>
+            {
+                if (tiklamaylaGirildi)
+                {
+                    tiklamaylaGirildi = false;
+                    sayi.BeginInvoke(new Action(sayi.SelectAll));
+                }
+            };
         }
 
         /// <summary>Listeler: zebra satırlar, kalın başlık, rahat satır yüksekliği, boş liste mesajı.</summary>
@@ -172,6 +191,7 @@ namespace VeterinerKlinigi.UI.Yardimcilar
                 buton.Appearance.BackColor = AnaRenk;
                 buton.Appearance.ForeColor = Color.White;
                 buton.Appearance.Font = new Font(buton.Font, FontStyle.Bold);
+                buton.ImageOptions.SvgImageColorizationMode = SvgImageColorizationMode.Full; // simge de beyaz
                 buton.Appearance.Options.UseBackColor = true;
                 buton.Appearance.Options.UseForeColor = true;
                 buton.Appearance.Options.UseFont = true;
